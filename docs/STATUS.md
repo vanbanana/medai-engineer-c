@@ -17,3 +17,4 @@
 - [ ] 真实院方测试与官方分组一致率无法由合成数据证明；未测不填数。
 - v0.6候选：新增合成 Hierarchy；分层、独立 DIP、年龄闭区间、未知次诊断处理。尚未接HTTP、未完成真实正式验收。
 v0.6 分层原型实际 go test -race -cover ./...、go vet ./...、go build -buildvcs=false ./... 全部退出0。D3语句覆盖80.0%，不是分支覆盖或官方一致率。
+v0.7: D3 synthetic HierarchyRegistry immutable exact-byte SHA, stage, generation CAS active/rollback (including ABA), historical version calculations. Race/coverage, vet/build exit 0; D3 statements 80.1%. NHSA DRG/DIP 3.0 official workbooks download attempt timed out at 196193/3485057 and 15970/594645 bytes; incomplete files discarded, not imported or hashed as valid artifacts.
