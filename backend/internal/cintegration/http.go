@@ -18,6 +18,7 @@ type Server struct {
 	Group           *d3group.Engine
 	Hierarchy       *d3group.HierarchyRegistry
 	Facts           *d3group.Facts
+	ClickHouse      *ClickHouseReader
 	Coding          *d4coding.CodingProxy
 	CodingPrincipal func(*http.Request) (d4coding.Principal, bool)
 	CodingSuggest   d4coding.SuggestionProvider

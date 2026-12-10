@@ -57,6 +57,14 @@ func main() {
 	}
 	slog.Info("synthetic demo", "address", address)
 	integration := cintegration.Server{Audit: a, Group: g, Hierarchy: registry, Facts: facts}
+	if bin := os.Getenv("DEMO_CLICKHOUSE_BIN"); bin != "" {
+		path := os.Getenv("DEMO_CLICKHOUSE_PATH")
+		host, _, err := net.SplitHostPort(address)
+		if path == "" || err != nil || net.ParseIP(host) == nil || !net.ParseIP(host).IsLoopback() {
+			fail(fmt.Errorf("ClickHouse demo requires local path and loopback"))
+		}
+		integration.ClickHouse = &cintegration.ClickHouseReader{Binary: bin, Path: path, QueryDir: "clickhouse"}
+	}
 	if os.Getenv("DEMO_CODING_MOCK") == "1" {
 		host, _, err := net.SplitHostPort(address)
 		if err != nil || net.ParseIP(host) == nil || !net.ParseIP(host).IsLoopback() {

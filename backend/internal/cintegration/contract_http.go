@@ -25,6 +25,15 @@ func (s Server) registerContractRoutes(m *http.ServeMux) {
 			respond(w, r, start, 400, 10001, "region and version required", nil)
 			return
 		}
+		if s.ClickHouse != nil {
+			a, err := s.ClickHouse.Aggregate(r.Context(), region, version, q.Get("deptId"))
+			if err != nil {
+				respond(w, r, start, 503, 90001, "analytic source unavailable", nil)
+				return
+			}
+			respond(w, r, start, 200, 0, "ok", a)
+			return
+		}
 		if s.Facts == nil {
 			respond(w, r, start, 503, 90001, "analytic source unavailable", nil)
 			return
@@ -40,6 +49,25 @@ func (s Server) registerContractRoutes(m *http.ServeMux) {
 			"cmi": a.CMI, "timeIndex": a.TimeIndex, "costIndex": a.CostIndex,
 			"timeCovered": a.TimeCovered, "costCovered": a.CostCovered,
 		})
+	})
+	m.HandleFunc("GET /demo/group/detail", func(w http.ResponseWriter, r *http.Request) {
+		start := time.Now()
+		q := r.URL.Query()
+		region, version := q.Get("region"), q.Get("version")
+		if region == "" || version == "" {
+			respond(w, r, start, 400, 10001, "region and version required", nil)
+			return
+		}
+		if s.ClickHouse == nil {
+			respond(w, r, start, 503, 90001, "analytic source unavailable", nil)
+			return
+		}
+		rows, err := s.ClickHouse.read(r.Context(), "detail.sql", region, version, q.Get("deptId"))
+		if err != nil {
+			respond(w, r, start, 503, 90001, "analytic source unavailable", nil)
+			return
+		}
+		respond(w, r, start, 200, 0, "ok", rows)
 	})
 	m.HandleFunc("POST /api/v1/coding/adopt", func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()
