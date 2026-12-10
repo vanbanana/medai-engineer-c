@@ -20,3 +20,4 @@ v0.6 分层原型实际 go test -race -cover ./...、go vet ./...、go build -bu
 v0.7: D3 synthetic HierarchyRegistry immutable exact-byte SHA, stage, generation CAS active/rollback (including ABA), historical version calculations. Race/coverage, vet/build exit 0; D3 statements 80.1%. NHSA DRG/DIP 3.0 official workbooks download attempt timed out at 196193/3485057 and 15970/594645 bytes; incomplete files discarded, not imported or hashed as valid artifacts.
 v0.8 候选：配置化合成分层注册表接入独立 /demo/group/v2，保持 v1 旧接口。真实规则仍未下载完整或导入；正式验收未完成。
 v0.8 verified: actual localhost HTTP DRG and DIP responses saved in docs/evidence, render from responses; all Go race/cover, vet and build exits 0. Integration statement coverage 80.6%, D3 80.1%, D2 86.2%, D4 88.0%. Not clinical or settlement.
+v0.9: 精确DRG合成事实聚合、区域/版本分区、零基准null、重复与冲突、下钻。官方手册原PDF核对；Go race/cover、vet/build均退出0，D3语句83.5%。真实CLI输出已保存 docs/evidence/analytics-v09.json。
