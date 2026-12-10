@@ -1,0 +1,43 @@
+         server_version          
+---------------------------------
+ 16.16 (Debian 16.16-1.pgdg13+1)
+(1 row)
+
+BEGIN
+CREATE TABLE
+CREATE TABLE
+CREATE FUNCTION
+COMMIT
+INSERT 0 2
+ c_move_remediation 
+--------------------
+                  2
+(1 row)
+
+ c_move_remediation 
+--------------------
+                  2
+(1 row)
+
+DO
+ALTER TABLE
+DO
+ALTER TABLE
+ c_move_remediation 
+--------------------
+                  3
+(1 row)
+
+DO
+ tenant |  id  |  state   | revision 
+--------+------+----------+----------
+ A      | same | RESOLVED |        3
+ B      | same | OPEN     |        1
+(2 rows)
+
+ tenant | remediation_id | revision |   actor   | request_id 
+--------+----------------+----------+-----------+------------
+ A      | same           |        2 | submitter | req1
+ A      | same           |        3 | reviewer  | req2
+(2 rows)
+

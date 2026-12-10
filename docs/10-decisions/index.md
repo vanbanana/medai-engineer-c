@@ -12,3 +12,6 @@ Store is in-memory; lock serializes state and audit history with CAS revision; d
 
 ## ADR — coding decision local reference v0.11
 Simple in-memory maps keyed by trusted tenant and suggestion ID. Immutable upstream suggestion, decision actor sourced by trusted adapter and explicit confirmation. Equal replay returns existing decision. No real access control or automatic writeback; B/D own respective authorization and response contracts.
+
+## ADR — PostgreSQL local reference v0.12
+Standalone two-table migration and a single transaction function, not a new app framework. Tenant + defect ID primary key, row lock, revision CAS, request uniqueness, database constraint rollback. Test-owned isolated loopback PG16 with randomized SCRAM password, no real patient data. B integration still owns auth and production migration policy.

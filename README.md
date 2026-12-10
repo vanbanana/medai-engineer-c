@@ -24,3 +24,5 @@ curl -H 'Content-Type: application/json' -d '{"mode":"DRG","primaryDiagnosis":"D
 D4 remediation v0.10: local versioned state machine, independent review and auditable evidence references; see docs/05-d4-coding/coding.md.
 
 v0.11 D4 coding decision reference binds model/prompt and patient metadata to the stored suggestion, rather than the decision request body. See coding.md for integration limitations.
+
+v0.12: real PG16 reference test (requires PostgreSQL 16): `PG_BIN=/path/to/bin PG_SHARE=/path/to/share backend/sql/verify-remediation.sh`. Starts a fresh private localhost database, tests rollback and restart, then cleans up; never use production data.

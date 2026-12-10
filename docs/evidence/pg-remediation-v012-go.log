@@ -1,0 +1,8 @@
+go: downloading github.com/expr-lang/expr v1.16.9
+go: downloading gopkg.in/yaml.v3 v3.0.1
+	medai/cmd/analytics-demo		coverage: 0.0% of statements
+	medai/cmd/demo		coverage: 0.0% of statements
+ok  	medai/internal/cintegration	1.048s	coverage: 80.6% of statements
+ok  	medai/internal/d2audit	1.180s	coverage: 86.2% of statements
+ok  	medai/internal/d3group	1.042s	coverage: 83.5% of statements
+ok  	medai/internal/d4coding	1.019s	coverage: 89.2% of statements

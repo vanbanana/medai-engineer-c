@@ -13,3 +13,6 @@ C 通过 B 约定的只读视图获得脱敏病例，裁剪最小字段；由授
 
 ## v0.11 本地编码决定
 CodingProxy 仅供内部 B/D 适配参考，Principal 由可信接入方传入（目前无真实认证）。按 tenant+suggestionId 保存不可变建议，决定只接受 suggestionId、choice、reason 与显式确认；患者、模型、提示版本来自已保存建议，actor 来自 Principal；同内容重放保留原时间，冲突拒绝。未实现独立 requestId/expectedRevision、实际患者级权限、D 请求响应关联与真实持久事务。旧 Service.Adopt 无外部 HTTP 路由，仅留演示兼容。无真实模型或编码建议，不修改 HIS。
+
+## v0.12 PostgreSQL 16 持久整改参考
+执行 backend/sql/001_remediation.sql（独立本地演示数据库）。复合主键 tenant/id、按行锁定、修订 CAS、独立复核、同请求幂等重放，状态与审计同事务；审计约束失败回滚。测试用两院区相同 ID，A 由 OPEN→IN_REVIEW→RESOLVED rev3，B 保持 OPEN rev1，准确两条审计；重启后检查。真实 PG16.16 运行，初始 OPEN 为合成种子，并未实现生产创建事件/真实认证、患者权限或 B/D 共享事务。无病历写回。
