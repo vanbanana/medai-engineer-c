@@ -29,3 +29,5 @@ v0.13: real Go HTTP + PG16 local workflow, trusted resolver injection, strict bo
 v0.14: formal eight-route local integration and OpenAPI draft; real synthetic aggregate and conditional coding adopt, explicit 503 for unavailable rule approval/appeal/model. Existing audit/group APIs preserved. See docs/02-contracts/route-integration-v014.md.
 
 v0.15: actual opt-in loopback synthetic coding suggestion→human-confirmed decision, replay and invalid/unauthorized response gates. Explicit fixed 26 engineering milestones, separate formal 13. No clinical model, patient data, production auth or coding decision persistence claimed.
+
+v0.16: verified real ClickHouse 24.8.14.39 local engine / persisted wide table, deterministic duplicate collapse and conflicting version rejection, exact expected synthetic counts/amounts and numeric indexes with tolerance, HTTP summary and detail. No production B ETL, auth or clinical assurance.

@@ -1,0 +1,37 @@
+{
+  "all": {
+    "validation": 0,
+    "count": 3,
+    "groups": 2,
+    "costCents": 13000,
+    "cmi": 1.5999999999999999,
+    "timeCovered": 3,
+    "costCovered": 3,
+    "timeIndex": 1,
+    "costIndex": 1.1666666666666667
+  },
+  "deptX": {
+    "validation": 0,
+    "count": 2,
+    "groups": 2,
+    "costCents": 11000,
+    "cmi": 1.8,
+    "timeCovered": 2,
+    "costCovered": 2,
+    "timeIndex": 0.75,
+    "costIndex": 0.75
+  },
+  "empty": {
+    "validation": 0,
+    "count": 0,
+    "groups": 0,
+    "costCents": 0,
+    "cmi": null,
+    "timeCovered": 0,
+    "costCovered": 0,
+    "timeIndex": null,
+    "costIndex": null
+  },
+  "detailCount": 3
+}
+immutable identity conflict rejected; persisted across local processes
