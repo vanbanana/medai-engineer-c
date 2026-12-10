@@ -1,12 +1,15 @@
 package d4coding
 
 import (
+	"errors"
 	"fmt"
 	"sync"
 	"time"
 )
 
 // Principal is supplied by the trusted B integration, never by a request body.
+var ErrSuggestionNotFound = errors.New("suggestion not found")
+
 type Principal struct{ Tenant, Actor string }
 type Suggestion struct {
 	ID            string `json:"suggestionId"`
@@ -60,7 +63,7 @@ func (p *CodingProxy) Decide(principal Principal, id, choice, reason string, con
 	k := suggestionKey{principal.Tenant, id}
 	s, ok := p.suggestions[k]
 	if !ok {
-		return Decision{}, fmt.Errorf("suggestion not found")
+		return Decision{}, ErrSuggestionNotFound
 	}
 	if old, ok := p.decisions[k]; ok {
 		if old.Choice == choice && old.Reason == reason && old.Actor == principal.Actor {

@@ -14,9 +14,12 @@ import (
 )
 
 type Server struct {
-	Audit     *d2audit.Engine
-	Group     *d3group.Engine
-	Hierarchy *d3group.HierarchyRegistry
+	Audit           *d2audit.Engine
+	Group           *d3group.Engine
+	Hierarchy       *d3group.HierarchyRegistry
+	Facts           *d3group.Facts
+	Coding          *d4coding.CodingProxy
+	CodingPrincipal func(*http.Request) (d4coding.Principal, bool)
 }
 type envelope struct {
 	Code    int    `json:"code"`
@@ -117,5 +120,6 @@ func (s Server) Handler() http.Handler {
 		}
 		respond(w, r, t, 200, 0, "ok", d4coding.Quality(c))
 	})
+	s.registerContractRoutes(m)
 	return m
 }
