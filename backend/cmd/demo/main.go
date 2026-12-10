@@ -1,11 +1,13 @@
 package main
 
 import (
+	"fmt"
 	"log/slog"
 	"medai/internal/cintegration"
 	"medai/internal/d2audit"
 	"medai/internal/d3group"
 	"medai/internal/d4coding"
+	"net"
 	"net/http"
 	"os"
 	"time"
@@ -56,6 +58,10 @@ func main() {
 	slog.Info("synthetic demo", "address", address)
 	integration := cintegration.Server{Audit: a, Group: g, Hierarchy: registry, Facts: facts}
 	if os.Getenv("DEMO_CODING_MOCK") == "1" {
+		host, _, err := net.SplitHostPort(address)
+		if err != nil || net.ParseIP(host) == nil || !net.ParseIP(host).IsLoopback() {
+			fail(fmt.Errorf("synthetic mock requires a loopback address"))
+		}
 		// Synthetic-only isolated local demo; no production authentication.
 		integration.Coding = d4coding.NewCodingProxy(nil)
 		integration.CodingSuggest = d4coding.SyntheticSuggestion
