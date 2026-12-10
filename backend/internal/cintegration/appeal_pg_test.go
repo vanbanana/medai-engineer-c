@@ -99,6 +99,7 @@ func TestPGAppeal(t *testing.T) {
 	if e["ruleId"] != "DEMO-029" || e["fields"].([]any)[0] != "current.age" || e["workOrderId"] != id {
 		t.Fatal(e)
 	}
+	t.Logf("verified appeal response: status=%v, rule=%v, fields=%v, caseRevision=%v, sha=%v", data["status"], e["ruleId"], e["fields"], bundle["caseRevision"], e["snapshotSha256"])
 	changed := c
 	changed.Current.Age = 132
 	if st, _ = call("/demo/audit/batch", "AP-A", body(changed)); st != 409 {
