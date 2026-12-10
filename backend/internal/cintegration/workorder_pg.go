@@ -76,6 +76,16 @@ func WorkorderHTTP(engine *d2audit.Engine, repo *d2audit.PGWorkRepository, resol
 			fail(w, r, start, err)
 			return
 		}
+		snapshots := []d2audit.BatchItem{}
+		for i, o := range batch.Outcomes {
+			if o.Status == "SUCCEEDED" {
+				snapshots = append(snapshots, items[i])
+			}
+		}
+		if err = repo.SaveSnapshots(r.Context(), a, snapshots); err != nil {
+			fail(w, r, start, err)
+			return
+		}
 		ids := []string{}
 		for i, o := range batch.Outcomes {
 			if o.Status != "SUCCEEDED" {

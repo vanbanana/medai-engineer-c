@@ -14,6 +14,10 @@ func (s Server) registerContractRoutes(m *http.ServeMux) {
 		respond(w, r, time.Now(), 503, 90001, "rule approval integration unavailable", nil)
 	})
 	m.HandleFunc("POST /api/v1/audit/appeals", func(w http.ResponseWriter, r *http.Request) {
+		if s.Appeal != nil {
+			s.Appeal.ServeHTTP(w, r)
+			return
+		}
 		respond(w, r, time.Now(), 503, 90001, "trusted appeal orchestration unavailable", nil)
 	})
 	m.HandleFunc("POST /api/v1/coding/suggest", s.suggestCoding)

@@ -36,15 +36,22 @@ type AppealRequest struct {
 	WorkOrderIDs  []string
 }
 type AppealEvidence struct {
-	WorkOrderID, RuleID, Basis, PackVersion, CaseRevision, SnapshotSHA256 string
-	RuleVersion                                                           int
-	Rows                                                                  []int
-	Fields                                                                []string
+	WorkOrderID    string   `json:"workOrderId"`
+	RuleID         string   `json:"ruleId"`
+	Basis          string   `json:"basis"`
+	PackVersion    string   `json:"packVersion"`
+	CaseRevision   string   `json:"caseRevision"`
+	SnapshotSHA256 string   `json:"snapshotSha256"`
+	RuleVersion    int      `json:"ruleVersion"`
+	Rows           []int    `json:"rows"`
+	Fields         []string `json:"fields"`
 }
 type AppealBundle struct {
-	DeniedItemRef, CaseRef, CaseRevision string
-	Synthetic                            bool
-	Evidence                             []AppealEvidence
+	DeniedItemRef string           `json:"deniedItemRef"`
+	CaseRef       string           `json:"caseRef"`
+	CaseRevision  string           `json:"caseRevision"`
+	Synthetic     bool             `json:"synthetic"`
+	Evidence      []AppealEvidence `json:"evidence"`
 }
 type AppealService struct {
 	Engine *Engine

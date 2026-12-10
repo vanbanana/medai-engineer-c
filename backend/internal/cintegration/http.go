@@ -14,6 +14,7 @@ import (
 )
 
 type Server struct {
+	Appeal          http.Handler
 	Workorders      http.Handler
 	Audit           *d2audit.Engine
 	Group           *d3group.Engine

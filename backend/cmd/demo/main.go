@@ -72,9 +72,12 @@ func main() {
 		if err = db.Ping(); err != nil {
 			fail(err)
 		}
-		integration.Workorders = cintegration.WorkorderHTTP(a, &d2audit.PGWorkRepository{DB: db}, func(*http.Request) (d2audit.Actor, bool) {
+		repo := &d2audit.PGWorkRepository{DB: db}
+		resolver := func(*http.Request) (d2audit.Actor, bool) {
 			return d2audit.Actor{ID: "demo-reviewer", Scope: "demo"}, true
-		})
+		}
+		integration.Workorders = cintegration.WorkorderHTTP(a, repo, resolver)
+		integration.Appeal = cintegration.AppealHTTP(a, repo, resolver, cintegration.SyntheticAppealDraft)
 	}
 	if bin := os.Getenv("DEMO_CLICKHOUSE_BIN"); bin != "" {
 		path := os.Getenv("DEMO_CLICKHOUSE_PATH")
