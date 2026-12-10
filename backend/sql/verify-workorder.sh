@@ -23,3 +23,4 @@ export MEDAI_PG_TEST_DSN="host=127.0.0.1 port=$PGPORT user=$(id -un) password=$P
 "$PG_BIN/psql" -X -v ON_ERROR_STOP=1 -c "SELECT count(*) AS review_rows FROM c_workorder_review"
 [[ "$("$PG_BIN/psql" -X -At -v ON_ERROR_STOP=1 -c "SELECT string_agg(scope || ':' || (body->>'state') || ':' || (body->>'revision'),',' ORDER BY scope) FROM c_workorder")" == "A:CONFIRMED:2,B:NEW:1" ]]
 [[ "$("$PG_BIN/psql" -X -At -v ON_ERROR_STOP=1 -c "SELECT count(*) FROM c_workorder_review")" == "1" ]]
+(cd .. && go test -race -count=1 -run '^TestPGWorkorderPerformance$' -v ./internal/cintegration)
