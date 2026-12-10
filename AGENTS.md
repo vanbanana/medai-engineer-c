@@ -1,0 +1,5 @@
+# Engineer C ownership and quality gates
+Only backend/internal/d2audit, d3group, d4coding and the isolated demo adapter are C-owned. Shared contracts, database migrations, auth, settlement and AI orchestration remain B/A/D-owned. No real patient data in this repository. Synthetic rule sources and group tables are demonstration-only, not official policy. Never suggest diagnosis changes to increase reimbursement. Human decisions remain explicit. All money is integer cents; all identifiers strings. Domain packages must not import HTTP/database implementations. Update docs/STATUS.md and ADR when decisions change. Run gofmt, go vet, go test -race ./... before packaging; do not claim unrun acceptance.
+
+## Documentation routing
+Read docs/INDEX.md first. Before implementing, read the matching domain spec, requirements matrix, integration checklist and test plan. Update STATUS.md after verified tests; update the relevant spec/ADR when interfaces or invariants change. Clearly label planned vs implemented vs externally blocked. Never count synthetic fixtures as official medical policy, diagnosis or official reimbursement evidence.

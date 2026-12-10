@@ -1,0 +1,18 @@
+	medai/cmd/demo		coverage: 0.0% of statements
+ok  	medai/internal/cintegration	1.029s	coverage: 73.6% of statements
+ok  	medai/internal/d2audit	1.058s	coverage: 84.6% of statements
+ok  	medai/internal/d3group	(cached)	coverage: 84.5% of statements
+ok  	medai/internal/d4coding	(cached)	coverage: 88.0% of statements
+
+## 2026-12-10 v0.3
+Go 1.23.12; go test -race ./... (all four packages pass); go vet ./... exit 0. New deterministic lifecycle and concurrent conflict tests.
+
+## v0.4
+Go 1.23.12: go test -race ./..., go vet ./..., go build -buildvcs=false ./... all exit 0. Markdown relative links checked, no missing links. Mermaid rendering UNVERIFIED.
+
+## v0.5
+Go 1.23.12: go test -race -cover ./...; go vet ./...; go build -buildvcs=false ./... exit 0.
+Statements: D2 86.2%, D3 84.5%, D4 88.0%, integration 73.6%; not branch coverage.
+Synthetic batch 10,000 cases, 4 workers, one run 110100865 ns/op (AMD EPYC 9V74); no I/O or real records.
+
+v0.6: go test -race -cover ./...; go vet ./...; go build -buildvcs=false ./... all exit 0. D2 86.2%, D3 80.0%, D4 88.0%, integration 73.6% statement coverage.

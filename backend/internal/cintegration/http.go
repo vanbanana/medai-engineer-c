@@ -1,0 +1,99 @@
+package cintegration
+
+import (
+	"crypto/rand"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"io"
+	"medai/internal/d2audit"
+	"medai/internal/d3group"
+	"medai/internal/d4coding"
+	"net/http"
+	"time"
+)
+
+type Server struct {
+	Audit *d2audit.Engine
+	Group *d3group.Engine
+}
+type envelope struct {
+	Code    int    `json:"code"`
+	Message string `json:"message"`
+	Data    any    `json:"data"`
+	TraceID string `json:"traceId"`
+	CostMs  int64  `json:"costMs"`
+}
+
+func trace(r *http.Request) string {
+	x := r.Header.Get("X-Trace-Id")
+	if len(x) > 0 && len(x) <= 64 {
+		return x
+	}
+	b := make([]byte, 16)
+	_, _ = rand.Read(b)
+	return hex.EncodeToString(b)
+}
+func respond(w http.ResponseWriter, r *http.Request, start time.Time, status, code int, msg string, data any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Cache-Control", "no-store")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(envelope{code, msg, data, trace(r), time.Since(start).Milliseconds()})
+}
+func decode(w http.ResponseWriter, r *http.Request, v any) error {
+	d := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<20))
+	d.DisallowUnknownFields()
+	if e := d.Decode(v); e != nil {
+		return e
+	}
+	var tail any
+	if e := d.Decode(&tail); !errors.Is(e, io.EOF) {
+		return errors.New("extra json")
+	}
+	return nil
+}
+func (s Server) Handler() http.Handler {
+	m := http.NewServeMux()
+	m.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
+		respond(w, r, time.Now(), 200, 0, "ok", map[string]any{"mode": "synthetic-demo", "notForClinicalUse": true})
+	})
+	m.HandleFunc("GET /api/v1/audit/rules", func(w http.ResponseWriter, r *http.Request) { respond(w, r, time.Now(), 200, 0, "ok", s.Audit.Rules()) })
+	m.HandleFunc("POST /api/v1/audit/check", func(w http.ResponseWriter, r *http.Request) {
+		t := time.Now()
+		var c d2audit.Case
+		if decode(w, r, &c) != nil {
+			respond(w, r, t, 400, 10002, "请求格式错误", nil)
+			return
+		}
+		v, e := s.Audit.Check(c)
+		if e != nil {
+			respond(w, r, t, 400, 10002, "审核数据无效", nil)
+			return
+		}
+		respond(w, r, t, 200, 0, "ok", v)
+	})
+	m.HandleFunc("POST /api/v1/group/calc", func(w http.ResponseWriter, r *http.Request) {
+		t := time.Now()
+		var c d3group.Case
+		if decode(w, r, &c) != nil {
+			respond(w, r, t, 400, 10002, "请求格式错误", nil)
+			return
+		}
+		v, e := s.Group.Calc(c)
+		if e != nil {
+			respond(w, r, t, 500, 90001, "分组服务异常", nil)
+			return
+		}
+		respond(w, r, t, 200, 0, "ok", v)
+	})
+	m.HandleFunc("POST /demo/quality", func(w http.ResponseWriter, r *http.Request) {
+		t := time.Now()
+		var c d4coding.Record
+		if decode(w, r, &c) != nil {
+			respond(w, r, t, 400, 10002, "请求格式错误", nil)
+			return
+		}
+		respond(w, r, t, 200, 0, "ok", d4coding.Quality(c))
+	})
+	return m
+}

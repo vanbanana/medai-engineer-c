@@ -1,0 +1,9 @@
+# 病案质控与编码协作
+当前 Quality() 仅检查诊断、出院小结缺失与年龄超出演示范围；非权威临床规范。正式质控分两层：结构化必填/一致性规则（C），语义疑点/建议（D）。任何缺陷均附 fieldPath、severity、ruleVersion、evidence；整改流程 OPEN→IN_REVIEW→RESOLVED 或 DISMISSED，复核后再关闭。只记录整改，不改原文。
+## AI 代理
+C 通过 B 约定的只读视图获得脱敏病例，裁剪最小字段；由授权的 B/D 接口返回 task coding_suggest。AIClient 是领域端口，不在 C 写 Prompt/训练模型。D 负责真实引用、evidence 位置与 notice；C 校验请求关联、响应结构和证据引用版本，不把候选转换为确定诊断。
+超时/降级/拒答/校验失败各自明确展示。AI不可用时规则审核与质控仍可运行。结果不得自动落入最终编码或支付表。
+## 采纳/驳回
+现有 Service.Adopt 支持确认、必填检查、UTC时间、Repository 抽象和 demo 内存去重；不具备实际鉴权/持久化。正式流程：从受信认证上下文取 actor（不接受客户端自报）；请求 X-Ai-Confirm:1、requestId、choice、reason、suggestionId、expectedRevision；读取已保存建议并验证同院区、患者、建议版本，不能由用户随意伪造 model/promptVersion。事务写入 decision 与审计，幂等同内容返回原决定。只有明确操作才记录采纳，不自动改 HIS/病历。
+## 失败检验
+拒答不显示空白成功；模型缺字段→50003；用户未确认→20003/403（契约冻结后）；建议过期→30002；重复同键→幂等；跨院区→20004；错误证据坐标→拒绝；日志不含原始文本。
