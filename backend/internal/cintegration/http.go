@@ -14,8 +14,9 @@ import (
 )
 
 type Server struct {
-	Audit *d2audit.Engine
-	Group *d3group.Engine
+	Audit     *d2audit.Engine
+	Group     *d3group.Engine
+	Hierarchy *d3group.HierarchyRegistry
 }
 type envelope struct {
 	Code    int    `json:"code"`
@@ -85,6 +86,27 @@ func (s Server) Handler() http.Handler {
 			return
 		}
 		respond(w, r, t, 200, 0, "ok", v)
+	})
+	m.HandleFunc("POST /demo/group/v2", func(w http.ResponseWriter, r *http.Request) {
+		t := time.Now()
+		if s.Hierarchy == nil {
+			respond(w, r, t, 503, 90001, "hierarchy unavailable", nil)
+			return
+		}
+		var request struct {
+			Version string       `json:"version"`
+			Case    d3group.Case `json:"case"`
+		}
+		if decode(w, r, &request) != nil {
+			respond(w, r, t, 400, 10002, "invalid request", nil)
+			return
+		}
+		result, err := s.Hierarchy.Calculate(request.Version, request.Case)
+		if err != nil {
+			respond(w, r, t, 422, 10002, "hierarchy calculation unavailable", nil)
+			return
+		}
+		respond(w, r, t, 200, 0, "ok", result)
 	})
 	m.HandleFunc("POST /demo/quality", func(w http.ResponseWriter, r *http.Request) {
 		t := time.Now()

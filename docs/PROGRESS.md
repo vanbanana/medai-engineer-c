@@ -1,3 +1,4 @@
 # 固定任务进度
 依据 docs/00-governance/requirements.md 的13项原始需求，完整验收目前0/13（0%），剩余100%。D2、D3、D4及QA多项已有部分实现，必须按原列的真实数据、持久化、联调、正式指标与证据全部满足才计入；不能把合成测试当最终验收。v0.6候选：新增D3分层规则与独立DIP路径，测试通过（仍未完成正式验收）。
 v0.7: 0/13 complete, remaining 100%; D3-04 has in-memory validated immutable version/CAS rollback prototype. Official and local rule sources, signed approvals, durable history, UI integration and independent comparison still unresolved.
+v0.8: 0/13 complete, remaining 100%; C-D3-01/02/04 and C-QA-04 have tested local hierarchy route, version and output evidence but official configuration, local policy, clinical gold labels and shared integration remain unresolved.

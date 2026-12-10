@@ -1,0 +1,1 @@
+{"code":0,"message":"ok","data":{"status":"matched","reason":"","version":"demo-hierarchy-v1","synthetic":true,"code":"DEMO-DIP","name":"","weightMilli":0,"points":800,"estimatedPaymentCents":80000,"profitCents":30000,"path":[{"stage":"preprocess","rowId":"input","result":"valid"},{"stage":"DIP","rowId":"dip-1","result":"DEMO-DIP"}]},"traceId":"demo-dip-v08","costMs":0}

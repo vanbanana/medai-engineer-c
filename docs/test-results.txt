@@ -17,3 +17,4 @@ Synthetic batch 10,000 cases, 4 workers, one run 110100865 ns/op (AMD EPYC 9V74)
 
 v0.6: go test -race -cover ./...; go vet ./...; go build -buildvcs=false ./... all exit 0. D2 86.2%, D3 80.0%, D4 88.0%, integration 73.6% statement coverage.
 v0.7: go test -race -cover ./..., go vet ./..., go build -buildvcs=false ./... exit 0; integration 73.6%, D2 86.2%, D3 80.1%, D4 88.0% statement coverage.
+v0.8 go test -race -cover ./..., go vet ./..., go build -buildvcs=false ./... exit 0. Actual localhost /demo/group/v2 returned two distinct JSON responses (docs/evidence). Integration coverage 80.6% statement.
