@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Engineer C local integration contract",
-    "version": "0.15",
+    "version": "0.18",
     "description": "Synthetic demo / proposed contracts only; not production B gateway or clinical data. Failed integrations intentionally return 503."
   },
   "servers": [
@@ -155,8 +155,8 @@
     },
     "/api/v1/audit/appeals": {
       "post": {
-        "summary": "Appeal orchestration awaiting B/D",
-        "x-local-state": "unavailable",
+        "summary": "Conditional trusted snapshot and confirmed workorder evidence; draft-only",
+        "x-local-state": "conditional",
         "responses": {
           "503": {
             "description": "Integration unavailable",
@@ -177,6 +177,46 @@
                 }
               }
             }
+          },
+          "200": {
+            "description": "Synthetic draft-only verified evidence",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Denied reference or workorder not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Evidence unconfirmed or changed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
           }
         },
         "requestBody": {
@@ -186,7 +226,12 @@
               "schema": {
                 "type": "object"
               },
-              "example": {}
+              "example": {
+                "deniedItemRef": "synthetic-denial",
+                "workOrderIds": [
+                  "confirmed-workorder-id"
+                ]
+              }
             }
           }
         }

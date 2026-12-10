@@ -1,0 +1,26 @@
+         server_version          
+---------------------------------
+ 16.16 (Debian 16.16-1.pgdg13+1)
+(1 row)
+
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+=== RUN   TestPGWorkorderHTTP
+--- PASS: TestPGWorkorderHTTP (0.06s)
+PASS
+ok  	medai/internal/cintegration	1.070s
+ scope | dept_id |   state   | revision 
+-------+---------+-----------+----------
+ A     | X       | CONFIRMED | 2
+ B     | X       | NEW       | 1
+(2 rows)
+
+ review_rows 
+-------------
+           1
+(1 row)
+
+=== RUN   TestPGWorkorderPerformance

@@ -33,3 +33,5 @@ v0.15: actual opt-in loopback synthetic coding suggestion→human-confirmed deci
 v0.16: verified real ClickHouse 24.8.14.39 local engine / persisted wide table, deterministic duplicate collapse and conflicting version rejection, exact expected synthetic counts/amounts and numeric indexes with tolerance, HTTP summary and detail. No production B ETL, auth or clinical assurance.
 
 v0.17: PostgreSQL 16.16 actual batch/workorder lifecycle, trusted scope and department query, atomic review+history+replay, database restart. Frozen 100 single HTTP P95 and 10,000 batch including 1,000 actual persisted workorders passed locally. No clinical or production acceptance.
+
+v0.18 candidate: PG immutable snapshots and synthetic denied-reference mapping, actual appeal draft-only orchestration with confirmed evidence and rule-version recomputation. Prior batch benchmark rerun includes snapshot writes. No real B/D or claim submission.
