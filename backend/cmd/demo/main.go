@@ -59,6 +59,24 @@ func main() {
 	}
 	slog.Info("synthetic demo", "address", address)
 	integration := cintegration.Server{Audit: a, Group: g, Hierarchy: registry, Facts: facts}
+	if dsn := os.Getenv("DEMO_HIERARCHY_DSN"); dsn != "" {
+		host, _, err := net.SplitHostPort(address)
+		if err != nil || net.ParseIP(host) == nil || !net.ParseIP(host).IsLoopback() {
+			fail(fmt.Errorf("hierarchy demo requires loopback"))
+		}
+		db, err := sql.Open("postgres", dsn)
+		if err != nil {
+			fail(err)
+		}
+		defer db.Close()
+		if err = db.Ping(); err != nil {
+			fail(err)
+		}
+		integration.HierarchyGovernance = cintegration.HierarchyGovernanceHTTP(&d3group.PGHierarchyRegistry{DB: db}, func(r *http.Request) (d2audit.Actor, bool) {
+			role := r.Header.Get("X-Demo-Role")
+			return d2audit.Actor{ID: role, Scope: "demo", Supervisor: role == "reviewer"}, role == "author" || role == "reviewer"
+		})
+	}
 	if dsn := os.Getenv("DEMO_WORKORDER_DSN"); dsn != "" {
 		host, _, err := net.SplitHostPort(address)
 		if err != nil || net.ParseIP(host) == nil || !net.ParseIP(host).IsLoopback() {

@@ -14,16 +14,17 @@ import (
 )
 
 type Server struct {
-	Appeal          http.Handler
-	Workorders      http.Handler
-	Audit           *d2audit.Engine
-	Group           *d3group.Engine
-	Hierarchy       *d3group.HierarchyRegistry
-	Facts           *d3group.Facts
-	ClickHouse      *ClickHouseReader
-	Coding          *d4coding.CodingProxy
-	CodingPrincipal func(*http.Request) (d4coding.Principal, bool)
-	CodingSuggest   d4coding.SuggestionProvider
+	HierarchyGovernance http.Handler
+	Appeal              http.Handler
+	Workorders          http.Handler
+	Audit               *d2audit.Engine
+	Group               *d3group.Engine
+	Hierarchy           *d3group.HierarchyRegistry
+	Facts               *d3group.Facts
+	ClickHouse          *ClickHouseReader
+	Coding              *d4coding.CodingProxy
+	CodingPrincipal     func(*http.Request) (d4coding.Principal, bool)
+	CodingSuggest       d4coding.SuggestionProvider
 }
 type envelope struct {
 	Code    int    `json:"code"`
@@ -62,6 +63,11 @@ func decode(w http.ResponseWriter, r *http.Request, v any) error {
 }
 func (s Server) Handler() http.Handler {
 	m := http.NewServeMux()
+	if s.HierarchyGovernance != nil {
+		for _, path := range []string{"/demo/group/versions", "/demo/group/versions/activate", "/demo/group/compare", "/demo/group/version-calc"} {
+			m.Handle(path, s.HierarchyGovernance)
+		}
+	}
 	if s.Workorders != nil {
 		m.Handle("/demo/audit/", s.Workorders)
 	}
