@@ -33,3 +33,6 @@ v0.15: optional local-only synthetic coding demo, see `docs/05-d4-coding/suggest
 
 v0.17 opt-in local PostgreSQL workorder/batch demo and actual performance check:
 see `docs/03-d2-audit/workorder-pg-v017.md`; no production credentials stored.
+
+v0.18: D2 draft-only appeal endpoint from immutable synthetic PG snapshot,
+confirmed workorder and historical rules. See `docs/03-d2-audit/appeal-pg-v018.md`.
