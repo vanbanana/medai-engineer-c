@@ -36,3 +36,6 @@ see `docs/03-d2-audit/workorder-pg-v017.md`; no production credentials stored.
 
 v0.18: D2 draft-only appeal endpoint from immutable synthetic PG snapshot,
 confirmed workorder and historical rules. See `docs/03-d2-audit/appeal-pg-v018.md`.
+
+v0.19: PostgreSQL hierarchy version governance and diagnostic historical
+comparison view, see `docs/04-d3-group/hierarchy-governance-v019.md`.

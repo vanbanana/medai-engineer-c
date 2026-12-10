@@ -1,0 +1,26 @@
+         server_version          
+---------------------------------
+ 16.16 (Debian 16.16-1.pgdg13+1)
+(1 row)
+
+CREATE TABLE
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+=== RUN   TestPGHierarchyGovernance
+    hierarchy_pg_test.go:142: version compare: before=100000 after=200000 delta=100000 active=v1 generation=3 audit=3
+--- PASS: TestPGHierarchyGovernance (0.04s)
+PASS
+ok  	medai/internal/cintegration	1.054s
+      version      | generation 
+-------------------+------------
+ demo-hierarchy-v1 |          3
+(1 row)
+
+  before_version   |   after_version   | generation | reviewer 
+-------------------+-------------------+------------+----------
+                   | demo-hierarchy-v1 |          1 | reviewer
+ demo-hierarchy-v1 | demo-hierarchy-v2 |          2 | reviewer
+ demo-hierarchy-v2 | demo-hierarchy-v1 |          3 | reviewer
+(3 rows)
+
