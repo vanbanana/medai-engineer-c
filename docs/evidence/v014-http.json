@@ -1,0 +1,62 @@
+[
+  {
+    "route": "GET /healthz",
+    "http": 200,
+    "body": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "mode": "synthetic-demo",
+        "notForClinicalUse": true
+      },
+      "traceId": "7018281f4ab6f46c542c6b2065b23088",
+      "costMs": 0
+    }
+  },
+  {
+    "route": "GET /api/v1/group/analysis?region=demo&version=v1",
+    "http": 200,
+    "body": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "cmi": "8/5",
+        "costCents": 13000,
+        "costCovered": 3,
+        "costIndex": "7/6",
+        "count": 3,
+        "groups": 2,
+        "region": "demo",
+        "source": "memory-demo",
+        "synthetic": true,
+        "timeCovered": 3,
+        "timeIndex": "1",
+        "version": "v1"
+      },
+      "traceId": "a2bebdccef8d30f7f63623f39714e821",
+      "costMs": 0
+    }
+  },
+  {
+    "route": "POST /api/v1/coding/suggest",
+    "http": 503,
+    "body": {
+      "code": 50001,
+      "message": "model integration unavailable",
+      "data": null,
+      "traceId": "e55debadaefd6f3ded301fc33a4751a3",
+      "costMs": 0
+    }
+  },
+  {
+    "route": "POST /api/v1/coding/adopt",
+    "http": 503,
+    "body": {
+      "code": 90001,
+      "message": "trusted identity integration unavailable",
+      "data": null,
+      "traceId": "24fb6c9752418c29cfb42b489fcf6a4f",
+      "costMs": 0
+    }
+  }
+]
