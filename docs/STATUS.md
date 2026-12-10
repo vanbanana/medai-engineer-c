@@ -37,3 +37,5 @@ v0.17: PostgreSQL 16.16 actual batch/workorder lifecycle, trusted scope and depa
 v0.18: PG immutable snapshots and synthetic denied-reference mapping, actual appeal draft-only orchestration with confirmed evidence and rule-version recomputation. Prior batch benchmark rerun includes snapshot writes. No real B/D or claim submission.
 
 v0.19: actual PG16.16 immutable hierarchy pack bytes/digest, separate synthetic author and approval, CAS/replay and restart audit; real historical comparison HTTP with old/new result, delta and both paths plus server-rendered diagnostic HTML. No approved regional rules, production B or A integration. Default Go coverage excludes environment-gated PG/CH tests; not comparable to previous totals.
+
+v0.20: national corrected DRG/DIP workbooks fully retrieved and ZIP-CRC checked, not authorized regional configuration or independent clinical labels. Offline QA evaluation utility and synthetic boundary tests, external labels marked unverified. Remaining 3 engineering milestones unchanged; handoff docs/07-quality/qa-gold-handoff.md.

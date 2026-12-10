@@ -1,0 +1,52 @@
+{
+  "status": "SYNTHETIC_ONLY",
+  "group": {
+    "count": 100,
+    "matched": 95,
+    "agreement": 0.95,
+    "mismatches": [
+      {
+        "id": "95",
+        "expected": "A",
+        "observed": "B",
+        "reason": "synthetic rule difference"
+      },
+      {
+        "id": "96",
+        "expected": "A",
+        "observed": "B",
+        "reason": "synthetic rule difference"
+      },
+      {
+        "id": "97",
+        "expected": "A",
+        "observed": "B",
+        "reason": "synthetic rule difference"
+      },
+      {
+        "id": "98",
+        "expected": "A",
+        "observed": "B",
+        "reason": "synthetic rule difference"
+      },
+      {
+        "id": "99",
+        "expected": "A",
+        "observed": "B",
+        "reason": "synthetic rule difference"
+      }
+    ],
+    "m1_gate": true,
+    "m3_gate": false
+  },
+  "rules": {
+    "count": 100,
+    "tp": 16,
+    "fp": 12,
+    "tn": 68,
+    "fn": 4,
+    "false_positive_rate": 0.15,
+    "recall": 0.8,
+    "gate": true
+  }
+}
