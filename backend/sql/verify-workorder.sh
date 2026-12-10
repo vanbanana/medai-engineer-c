@@ -25,3 +25,9 @@ export MEDAI_PG_TEST_DSN="host=127.0.0.1 port=$PGPORT user=$(id -un) password=$P
 [[ "$("$PG_BIN/psql" -X -At -v ON_ERROR_STOP=1 -c "SELECT string_agg(scope || ':' || (body->>'state') || ':' || (body->>'revision'),',' ORDER BY scope) FROM c_workorder")" == "A:CONFIRMED:2,B:NEW:1" ]]
 [[ "$("$PG_BIN/psql" -X -At -v ON_ERROR_STOP=1 -c "SELECT count(*) FROM c_workorder_review")" == "1" ]]
 (cd .. && go test -race -count=1 -run '^TestPGWorkorderPerformance$' -v ./internal/cintegration)
+(cd .. && go test -race -count=1 -run '^TestPGAppeal$' -v ./internal/cintegration)
+"$PG_BIN/pg_ctl" -D "$work/data" -m fast -w stop >/dev/null
+"$PG_BIN/pg_ctl" -D "$work/data" -l "$work/server.log" -o "$opts" -w start >/dev/null
+"$PG_BIN/psql" -X -v ON_ERROR_STOP=1 -c "SELECT scope,case_ref,case_revision,body->'current'->>'age' AS age FROM c_audit_snapshot WHERE scope='AP-A'"
+[[ "$("$PG_BIN/psql" -X -At -v ON_ERROR_STOP=1 -c "SELECT body->'current'->>'age' FROM c_audit_snapshot WHERE scope='AP-A' AND case_ref='case-1' AND case_revision='r1'")" == "131" ]]
+[[ "$("$PG_BIN/psql" -X -At -v ON_ERROR_STOP=1 -c "SELECT count(*) FROM c_denied_reference WHERE scope='AP-A'")" == "1" ]]
