@@ -25,3 +25,5 @@ v0.10 verified: D4 local remediation CAS state machine with immutable history, i
 v0.11 verified: local D4 source-bound suggestion decision, tenant separation, explicit confirmation and idempotent replay. Not a real AI integration, auth boundary or clinical coding. Go race-cover, vet and build exit 0; D4 89.2% statement coverage. Independent reviewer PASS (local scope).
 v0.12: actual PostgreSQL 16.16 migration, transition, replay, independent review, stale CAS, forced audit constraint rollback, restart. Synthetic seed only; B auth/Go API integration pending. Original acceptance denominator unchanged.
 v0.13: real Go HTTP + PG16 local workflow, trusted resolver injection, strict body, scoped GET; explicitly demo only. Go suite and reviewer evidence separately recorded.
+
+v0.14: formal eight-route local integration and OpenAPI draft; real synthetic aggregate and conditional coding adopt, explicit 503 for unavailable rule approval/appeal/model. Existing audit/group APIs preserved. See docs/02-contracts/route-integration-v014.md.

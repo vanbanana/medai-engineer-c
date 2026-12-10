@@ -23,3 +23,5 @@
 
 ## v0.8 独立演示分层接口
 POST /demo/group/v2, body {version?: string, case: Case}. 底层为经过校验的合成 HierarchyRegistry；省略版本读活动快照。请求结构非法400，版本无法计算422，未配置503；无分组为200 unclassified+reason。v1 原合同未改；此接口仅本地诊断，不是B共享生产合同，无真实患者输入。
+
+v0.14: 见 [八路由联调交接](route-integration-v014.md)；五条有实际本地业务（adopt 需注入可信身份），三条明确 unavailable，不作虚假成功。
