@@ -33,17 +33,26 @@ type Actor struct {
 	Supervisor bool
 }
 type WorkOrder struct {
-	SnapshotSHA256                                string
-	ID, Scope, CaseRef, CaseRevision, PackVersion string
-	Hit                                           Hit
-	State                                         WorkState
-	Revision                                      uint64
+	SnapshotSHA256 string    `json:"snapshotSha256"`
+	ID             string    `json:"id"`
+	Scope          string    `json:"scope"`
+	CaseRef        string    `json:"caseRef"`
+	CaseRevision   string    `json:"caseRevision"`
+	PackVersion    string    `json:"packVersion"`
+	DeptID         string    `json:"deptId"`
+	Hit            Hit       `json:"hit"`
+	State          WorkState `json:"state"`
+	Revision       uint64    `json:"revision"`
 }
 type ReviewEvent struct {
-	RequestID, ActorID, TraceID, Reason string
-	Before, After                       WorkState
-	Revision                            uint64
-	At                                  time.Time
+	RequestID string    `json:"requestId"`
+	ActorID   string    `json:"actorId"`
+	TraceID   string    `json:"traceId"`
+	Reason    string    `json:"reason"`
+	Before    WorkState `json:"before"`
+	After     WorkState `json:"after"`
+	Revision  uint64    `json:"revision"`
+	At        time.Time `json:"at"`
 }
 type Review struct {
 	ID, RequestID, TraceID, Reason string
@@ -64,6 +73,9 @@ type WorkService struct {
 }
 
 func (s WorkService) Create(ctx context.Context, a Actor, caseRef, caseRev string, result Result, hit Hit) (WorkOrder, error) {
+	return s.CreateForDepartment(ctx, a, caseRef, caseRev, "", result, hit)
+}
+func (s WorkService) CreateForDepartment(ctx context.Context, a Actor, caseRef, caseRev, dept string, result Result, hit Hit) (WorkOrder, error) {
 	if s.Repo == nil || a.ID == "" || a.Scope == "" || caseRef == "" || caseRev == "" || result.Version == "" || !result.Synthetic || hit.RuleID == "" || hit.RuleVersion < 1 {
 		return WorkOrder{}, ErrInvalid
 	}
@@ -88,7 +100,7 @@ func (s WorkService) Create(ctx context.Context, a Actor, caseRef, caseRev strin
 	sort.Strings(hit.EvidenceFields)
 	key, _ := json.Marshal([]any{a.Scope, caseRef, caseRev, result.Version, result.SnapshotSHA256, hit.RuleID, hit.RuleVersion, hit.DetailIDs, hit.EvidenceRows, hit.EvidenceFields})
 	sum := sha256.Sum256(key)
-	return s.Repo.Create(ctx, WorkOrder{ID: hex.EncodeToString(sum[:]), SnapshotSHA256: result.SnapshotSHA256, Scope: a.Scope, CaseRef: caseRef, CaseRevision: caseRev, PackVersion: result.Version, Hit: hit, State: New, Revision: 1})
+	return s.Repo.Create(ctx, WorkOrder{ID: hex.EncodeToString(sum[:]), SnapshotSHA256: result.SnapshotSHA256, Scope: a.Scope, CaseRef: caseRef, CaseRevision: caseRev, PackVersion: result.Version, DeptID: dept, Hit: hit, State: New, Revision: 1})
 }
 func (s WorkService) Review(ctx context.Context, a Actor, r Review) (WorkOrder, error) {
 	if s.Repo == nil || a.ID == "" || a.Scope == "" || r.ID == "" || r.RequestID == "" || r.TraceID == "" || strings.TrimSpace(r.Reason) == "" || r.ExpectedRevision < 1 || (r.Target != New && r.Target != Confirmed && r.Target != FalsePositive) {
