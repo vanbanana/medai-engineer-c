@@ -15,3 +15,6 @@ Simple in-memory maps keyed by trusted tenant and suggestion ID. Immutable upstr
 
 ## ADR — PostgreSQL local reference v0.12
 Standalone two-table migration and a single transaction function, not a new app framework. Tenant + defect ID primary key, row lock, revision CAS, request uniqueness, database constraint rollback. Test-owned isolated loopback PG16 with randomized SCRAM password, no real patient data. B integration still owns auth and production migration policy.
+
+## ADR — remediation HTTP / v0.13
+Use database/sql and one pinned PostgreSQL driver, no extra framework. Inject identity resolver from host, do not accept user-controlled identity or expose DB messages; reference route independent of production auth. Actual HTTP server used in integration test, fresh PG16 and restart. No new medical writeback.

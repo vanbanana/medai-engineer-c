@@ -16,3 +16,6 @@ CodingProxy 仅供内部 B/D 适配参考，Principal 由可信接入方传入�
 
 ## v0.12 PostgreSQL 16 持久整改参考
 执行 backend/sql/001_remediation.sql（独立本地演示数据库）。复合主键 tenant/id、按行锁定、修订 CAS、独立复核、同请求幂等重放，状态与审计同事务；审计约束失败回滚。测试用两院区相同 ID，A 由 OPEN→IN_REVIEW→RESOLVED rev3，B 保持 OPEN rev1，准确两条审计；重启后检查。真实 PG16.16 运行，初始 OPEN 为合成种子，并未实现生产创建事件/真实认证、患者权限或 B/D 共享事务。无病历写回。
+
+## v0.13 Go HTTP + PostgreSQL
+独立 RemediationHTTP 使用 database/sql/lib/pq 和真实 v0.12 事务函数。GET/POST /demo/remediation/{id}；请求体不允许指定 actor/tenant，身份由调用方注入 PrincipalResolver；测试仅使用固定合成凭据，非 B 认证。状态：401 未认证、400 非法JSON、409业务冲突、503存储失败，GET按院区过滤、返回状态与版本。真实回环HTTP从空库执行提交/重放/独立复核、B保持版本1，库重启后A版本3与两条审计持久。尚未接主demo入口、生产JWT/RBAC、病例级权限、创建审计或真实医院数据。
