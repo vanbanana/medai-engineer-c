@@ -28,3 +28,5 @@ v0.11 D4 coding decision reference binds model/prompt and patient metadata to th
 v0.12: real PG16 reference test (requires PostgreSQL 16): `PG_BIN=/path/to/bin PG_SHARE=/path/to/share backend/sql/verify-remediation.sh`. Starts a fresh private localhost database, tests rollback and restart, then cleans up; never use production data.
 
 v0.13: `PG_BIN=/path/bin PG_SHARE=/path/share backend/sql/verify-pg-http.sh` starts private synthetic PG16, runs the Go HTTP integration test, restarts PG and checks persisted state. This route is test/integration reference, not production B identity.
+
+v0.15: optional local-only synthetic coding demo, see `docs/05-d4-coding/suggestion-local-v015.md`. Real B/D dependencies still required for production; no model training or HIS writeback.

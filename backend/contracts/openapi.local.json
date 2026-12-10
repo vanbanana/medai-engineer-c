@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Engineer C local integration contract",
-    "version": "0.14",
+    "version": "0.15",
     "description": "Synthetic demo / proposed contracts only; not production B gateway or clinical data. Failed integrations intentionally return 503."
   },
   "servers": [
@@ -316,8 +316,8 @@
     },
     "/api/v1/coding/suggest": {
       "post": {
-        "summary": "D model orchestration unavailable",
-        "x-local-state": "unavailable",
+        "summary": "Conditional trusted suggestion; opt-in synthetic demo",
+        "x-local-state": "conditional",
         "responses": {
           "503": {
             "description": "Integration unavailable",
@@ -338,6 +338,56 @@
                 }
               }
             }
+          },
+          "200": {
+            "description": "Synthetic mock or injected trusted provider",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicting suggestion",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Invalid model response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
           }
         },
         "requestBody": {
@@ -347,7 +397,10 @@
               "schema": {
                 "type": "object"
               },
-              "example": {}
+              "example": {
+                "requestId": "demo-1",
+                "patientRef": "synthetic-patient-1"
+              }
             }
           }
         }

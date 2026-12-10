@@ -1,0 +1,82 @@
+[
+  {
+    "route": "/api/v1/coding/suggest",
+    "http": 200,
+    "body": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "suggestionId": "demo-1",
+        "patientRef": "synthetic-patient-1",
+        "modelVersion": "synthetic-mock-v1",
+        "promptVersion": "fixture-v1",
+        "code": "DEMO-NOT-A-CLINICAL-CODE",
+        "evidenceRef": "synthetic-fixture"
+      },
+      "traceId": "14c8f62435d5764a4ff3dc5acece2616",
+      "costMs": 0
+    }
+  },
+  {
+    "route": "/api/v1/coding/adopt",
+    "http": 400,
+    "body": {
+      "code": 10001,
+      "message": "human confirmation required",
+      "data": null,
+      "traceId": "34de5f3d25071f2e24bca8b4ace4dd6f",
+      "costMs": 0
+    }
+  },
+  {
+    "route": "/api/v1/coding/adopt",
+    "http": 200,
+    "body": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "requestId": "demo-1",
+        "patientRef": "synthetic-patient-1",
+        "choice": "ADOPT",
+        "reason": "classroom confirmation",
+        "modelVersion": "synthetic-mock-v1",
+        "promptVersion": "fixture-v1",
+        "actor": "demo-reviewer",
+        "timestamp": "2026-12-10T14:15:15.906587717Z"
+      },
+      "traceId": "c8136775bd79def529bd55b4553765e8",
+      "costMs": 0
+    }
+  },
+  {
+    "route": "/api/v1/coding/adopt",
+    "http": 200,
+    "body": {
+      "code": 0,
+      "message": "ok",
+      "data": {
+        "requestId": "demo-1",
+        "patientRef": "synthetic-patient-1",
+        "choice": "ADOPT",
+        "reason": "classroom confirmation",
+        "modelVersion": "synthetic-mock-v1",
+        "promptVersion": "fixture-v1",
+        "actor": "demo-reviewer",
+        "timestamp": "2026-12-10T14:15:15.906587717Z"
+      },
+      "traceId": "dc4143d708c7542c805e7980d2785f6b",
+      "costMs": 0
+    }
+  },
+  {
+    "route": "/api/v1/coding/suggest",
+    "http": 403,
+    "body": {
+      "code": 20004,
+      "message": "scope denied",
+      "data": null,
+      "traceId": "c15d1dee14e87b21fec973af60243828",
+      "costMs": 0
+    }
+  }
+]
