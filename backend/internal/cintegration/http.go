@@ -64,7 +64,7 @@ func decode(w http.ResponseWriter, r *http.Request, v any) error {
 func (s Server) Handler() http.Handler {
 	m := http.NewServeMux()
 	if s.HierarchyGovernance != nil {
-		for _, path := range []string{"/demo/group/versions", "/demo/group/versions/activate", "/demo/group/compare", "/demo/group/version-calc"} {
+		for _, path := range []string{"/demo/group/versions", "/demo/group/versions/activate", "/demo/group/compare", "/demo/group/version-calc", "/demo/group/compare-view"} {
 			m.Handle(path, s.HierarchyGovernance)
 		}
 	}

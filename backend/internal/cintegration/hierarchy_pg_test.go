@@ -112,6 +112,10 @@ func TestPGHierarchyGovernance(t *testing.T) {
 	if st != 200 || out["data"].(map[string]any)["active"] != "demo-hierarchy-v1" || out["data"].(map[string]any)["generation"] != float64(3) {
 		t.Fatal(st, out)
 	}
+	st, out = call("POST", "/demo/group/version-calc", `{"case":{"mode":"DRG","primaryDiagnosis":"DEMO-DX","age":17,"stayDays":1,"costCents":20000}}`, "reviewer", "")
+	if st != 200 || out["data"].(map[string]any)["estimatedPaymentCents"] != float64(100000) {
+		t.Fatal(st, out)
+	}
 	view, err := http.NewRequest("GET", srv.URL+"/demo/group/compare-view?fromVersion=demo-hierarchy-v1&toVersion=demo-hierarchy-v2", nil)
 	if err != nil {
 		t.Fatal(err)

@@ -129,5 +129,19 @@ func HierarchyGovernanceHTTP(repo *d3group.PGHierarchyRegistry, resolve AuditAct
 		}
 		respond(w, r, t, 200, 0, "ok", result)
 	})
+	m.HandleFunc("GET /demo/group/compare-view", func(w http.ResponseWriter, r *http.Request) {
+		t := time.Now()
+		if _, ok := principal(w, r, t); !ok {
+			return
+		}
+		result, err := repo.Compare(r.Context(), r.URL.Query().Get("fromVersion"), r.URL.Query().Get("toVersion"), d3group.Case{Mode: "DRG", PrimaryDiagnosis: "DEMO-DX", Age: 17, StayDays: 1, CostCents: 20000})
+		if err != nil {
+			fail(w, r, t, err)
+			return
+		}
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		w.Header().Set("Cache-Control", "no-store")
+		_ = hierarchyCompareView.Execute(w, result)
+	})
 	return m
 }
