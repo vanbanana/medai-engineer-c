@@ -1,0 +1,6 @@
+	medai/cmd/analytics-demo		coverage: 0.0% of statements
+	medai/cmd/demo		coverage: 0.0% of statements
+ok  	medai/internal/cintegration	1.038s	coverage: 80.6% of statements
+ok  	medai/internal/d2audit	1.242s	coverage: 86.2% of statements
+ok  	medai/internal/d3group	1.021s	coverage: 83.5% of statements
+ok  	medai/internal/d4coding	1.024s	coverage: 89.2% of statements

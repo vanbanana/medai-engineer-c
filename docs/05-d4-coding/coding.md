@@ -10,3 +10,6 @@ C 通过 B 约定的只读视图获得脱敏病例，裁剪最小字段；由授
 
 ## v0.10 本地整改参考实现
 状态与审计事件同锁提交，缺陷号唯一，修订号 CAS 拒绝过期请求。OPEN→IN_REVIEW→RESOLVED/DISMISSED；提交者不得自行复核；关闭状态不可覆盖，需另建缺陷。转移必须附理由与证据引用，历史读取返回副本。演示 actor 不是认证身份，无实际 B 授权、持久化或临床数据，不自动修改原记录。
+
+## v0.11 本地编码决定
+CodingProxy 仅供内部 B/D 适配参考，Principal 由可信接入方传入（目前无真实认证）。按 tenant+suggestionId 保存不可变建议，决定只接受 suggestionId、choice、reason 与显式确认；患者、模型、提示版本来自已保存建议，actor 来自 Principal；同内容重放保留原时间，冲突拒绝。未实现独立 requestId/expectedRevision、实际患者级权限、D 请求响应关联与真实持久事务。旧 Service.Adopt 无外部 HTTP 路由，仅留演示兼容。无真实模型或编码建议，不修改 HIS。

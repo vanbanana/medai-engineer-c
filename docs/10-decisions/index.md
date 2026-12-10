@@ -9,3 +9,6 @@
 
 ## ADR — remediation local reference (v0.10)
 Store is in-memory; lock serializes state and audit history with CAS revision; distinct reviewer from submitter, mandatory evidence reference, no terminal mutation. Production B service must enforce tenant/actor authorization and transactional persistence; evidence references must be resolved by authorized B read interface. No clinical writeback.
+
+## ADR — coding decision local reference v0.11
+Simple in-memory maps keyed by trusted tenant and suggestion ID. Immutable upstream suggestion, decision actor sourced by trusted adapter and explicit confirmation. Equal replay returns existing decision. No real access control or automatic writeback; B/D own respective authorization and response contracts.
