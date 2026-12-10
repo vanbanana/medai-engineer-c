@@ -11,7 +11,7 @@ CREATE TABLE
 === RUN   TestPGWorkorderHTTP
 --- PASS: TestPGWorkorderHTTP (0.06s)
 PASS
-ok  	medai/internal/cintegration	1.070s
+ok  	medai/internal/cintegration	1.074s
  scope | dept_id |   state   | revision 
 -------+---------+-----------+----------
  A     | X       | CONFIRMED | 2
@@ -24,3 +24,17 @@ ok  	medai/internal/cintegration	1.070s
 (1 row)
 
 === RUN   TestPGWorkorderPerformance
+    workorder_perf_test.go:97: synthetic single HTTP 100/100: nearest-rank P95 1.456 ms; batch HTTP 20 x 500: 10000 cases, 1000 hits persisted, elapsed 7150.499 ms
+--- PASS: TestPGWorkorderPerformance (7.25s)
+PASS
+ok  	medai/internal/cintegration	8.268s
+=== RUN   TestPGAppeal
+    appeal_pg_test.go:102: verified appeal response: status=DRAFT_ONLY, rule=DEMO-029, fields=[current.age], caseRevision=r1, sha=bd90d5be4df7c0a052a8e9da5d1bbc6c08a4f480c6c53f35b7ddabd558188392
+--- PASS: TestPGAppeal (0.04s)
+PASS
+ok  	medai/internal/cintegration	1.059s
+ scope | case_ref | case_revision | age 
+-------+----------+---------------+-----
+ AP-A  | case-1   | r1            | 131
+(1 row)
+
