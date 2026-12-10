@@ -6,3 +6,6 @@
 - ADR-005：合成规则包显式标记，拒绝未经验证的正式包。课程可复现，真实准确率不得推定。
 - ADR-006：AI 仅端口，C 不训练/调用未经批准模型，不把建议变成确定业务结论。
 后续每有不可逆或跨域决定，新增独立 ADR（背景、选择、替代方案、代价、验证、回滚、状态），不覆写旧决定。
+
+## ADR — remediation local reference (v0.10)
+Store is in-memory; lock serializes state and audit history with CAS revision; distinct reviewer from submitter, mandatory evidence reference, no terminal mutation. Production B service must enforce tenant/actor authorization and transactional persistence; evidence references must be resolved by authorized B read interface. No clinical writeback.

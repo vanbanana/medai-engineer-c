@@ -3,3 +3,4 @@
 v0.7: 0/13 complete, remaining 100%; D3-04 has in-memory validated immutable version/CAS rollback prototype. Official and local rule sources, signed approvals, durable history, UI integration and independent comparison still unresolved.
 v0.8: 0/13 complete, remaining 100%; C-D3-01/02/04 and C-QA-04 have tested local hierarchy route, version and output evidence but official configuration, local policy, clinical gold labels and shared integration remain unresolved.
 v0.9: 0/13完整验收，剩余100%；C-D3-03 本地领域聚合及可追踪明细已实测，ClickHouse/B供数仍待联调。
+v0.10: 0/13完整验收；D4整改状态机、CAS与独立复核本地原型。原任务书第9节③确有地方方案缺失情况下的「可配置」兜底；仍需确认采用该验收口径，未改13项分母或声称准确率。

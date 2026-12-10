@@ -20,3 +20,5 @@ curl -H 'Content-Type: application/json' -d '{"current":{"patientRef":"demo-p","
 curl -H 'Content-Type: application/json' -d '{"mode":"DRG","primaryDiagnosis":"DEMO-DX","secondaryDiagnoses":["DEMO-CC"],"stayDays":3,"age":60,"costCents":50000}' http://127.0.0.1:8081/api/v1/group/calc
 ```
 规则 YAML 与分组 JSON 只使用明显标注的合成样例；真实数据须由团队提供并独立校验。
+
+D4 remediation v0.10: local versioned state machine, independent review and auditable evidence references; see docs/05-d4-coding/coding.md.
