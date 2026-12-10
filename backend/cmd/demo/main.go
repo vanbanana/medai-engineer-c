@@ -1,7 +1,9 @@
 package main
 
 import (
+	"database/sql"
 	"fmt"
+	_ "github.com/lib/pq"
 	"log/slog"
 	"medai/internal/cintegration"
 	"medai/internal/d2audit"
@@ -57,6 +59,23 @@ func main() {
 	}
 	slog.Info("synthetic demo", "address", address)
 	integration := cintegration.Server{Audit: a, Group: g, Hierarchy: registry, Facts: facts}
+	if dsn := os.Getenv("DEMO_WORKORDER_DSN"); dsn != "" {
+		host, _, err := net.SplitHostPort(address)
+		if err != nil || net.ParseIP(host) == nil || !net.ParseIP(host).IsLoopback() {
+			fail(fmt.Errorf("workorder demo requires loopback"))
+		}
+		db, err := sql.Open("postgres", dsn)
+		if err != nil {
+			fail(err)
+		}
+		defer db.Close()
+		if err = db.Ping(); err != nil {
+			fail(err)
+		}
+		integration.Workorders = cintegration.WorkorderHTTP(a, &d2audit.PGWorkRepository{DB: db}, func(*http.Request) (d2audit.Actor, bool) {
+			return d2audit.Actor{ID: "demo-reviewer", Scope: "demo"}, true
+		})
+	}
 	if bin := os.Getenv("DEMO_CLICKHOUSE_BIN"); bin != "" {
 		path := os.Getenv("DEMO_CLICKHOUSE_PATH")
 		host, _, err := net.SplitHostPort(address)

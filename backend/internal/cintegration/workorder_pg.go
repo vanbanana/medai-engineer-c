@@ -4,6 +4,7 @@ import (
 	"errors"
 	"medai/internal/d2audit"
 	"net/http"
+	"strings"
 	"time"
 )
 
@@ -59,6 +60,10 @@ func WorkorderHTTP(engine *d2audit.Engine, repo *d2audit.PGWorkRepository, resol
 		}
 		items := []d2audit.BatchItem{}
 		for _, i := range req.Items {
+			if !strings.HasPrefix(i.Case.Current.PatientRef, "synthetic-") {
+				fail(w, r, start, d2audit.ErrScope)
+				return
+			}
 			if i.Case.Scope != "" && i.Case.Scope != a.Scope {
 				fail(w, r, start, d2audit.ErrScope)
 				return

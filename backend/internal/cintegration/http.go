@@ -14,6 +14,7 @@ import (
 )
 
 type Server struct {
+	Workorders      http.Handler
 	Audit           *d2audit.Engine
 	Group           *d3group.Engine
 	Hierarchy       *d3group.HierarchyRegistry
@@ -60,6 +61,9 @@ func decode(w http.ResponseWriter, r *http.Request, v any) error {
 }
 func (s Server) Handler() http.Handler {
 	m := http.NewServeMux()
+	if s.Workorders != nil {
+		m.Handle("/demo/audit/", s.Workorders)
+	}
 	m.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
 		respond(w, r, time.Now(), 200, 0, "ok", map[string]any{"mode": "synthetic-demo", "notForClinicalUse": true})
 	})
