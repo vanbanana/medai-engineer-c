@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	_ "github.com/lib/pq"
+	"io"
 	"medai/internal/d2audit"
 	"medai/internal/d3group"
 	"net/http"
@@ -110,6 +111,25 @@ func TestPGHierarchyGovernance(t *testing.T) {
 	st, out = call("GET", "/demo/group/versions", "", "reviewer", "")
 	if st != 200 || out["data"].(map[string]any)["active"] != "demo-hierarchy-v1" || out["data"].(map[string]any)["generation"] != float64(3) {
 		t.Fatal(st, out)
+	}
+	view, err := http.NewRequest("GET", srv.URL+"/demo/group/compare-view?fromVersion=demo-hierarchy-v1&toVersion=demo-hierarchy-v2", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	view.Header.Set("X-Test-Actor", "reviewer")
+	response, err := srv.Client().Do(view)
+	if err != nil {
+		t.Fatal(err)
+	}
+	html, err := io.ReadAll(response.Body)
+	response.Body.Close()
+	if err != nil || response.StatusCode != 200 || !strings.Contains(string(html), "100000") || !strings.Contains(string(html), "200000") || !strings.Contains(string(html), "DEMO-Y") {
+		t.Fatal(response.StatusCode, string(html), err)
+	}
+	if path := os.Getenv("MEDAI_COMPARE_HTML"); path != "" {
+		if err = os.WriteFile(path, html, 0600); err != nil {
+			t.Fatal(err)
+		}
 	}
 	var count int
 	if err = db.QueryRow("SELECT count(*) FROM c_hierarchy_activation").Scan(&count); err != nil || count != 3 {
