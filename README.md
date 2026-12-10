@@ -30,3 +30,6 @@ v0.12: real PG16 reference test (requires PostgreSQL 16): `PG_BIN=/path/to/bin P
 v0.13: `PG_BIN=/path/bin PG_SHARE=/path/share backend/sql/verify-pg-http.sh` starts private synthetic PG16, runs the Go HTTP integration test, restarts PG and checks persisted state. This route is test/integration reference, not production B identity.
 
 v0.15: optional local-only synthetic coding demo, see `docs/05-d4-coding/suggestion-local-v015.md`. Real B/D dependencies still required for production; no model training or HIS writeback.
+
+v0.17 opt-in local PostgreSQL workorder/batch demo and actual performance check:
+see `docs/03-d2-audit/workorder-pg-v017.md`; no production credentials stored.

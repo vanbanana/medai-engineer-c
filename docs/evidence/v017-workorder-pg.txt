@@ -1,0 +1,28 @@
+         server_version          
+---------------------------------
+ 16.16 (Debian 16.16-1.pgdg13+1)
+(1 row)
+
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+=== RUN   TestPGWorkorderHTTP
+--- PASS: TestPGWorkorderHTTP (0.05s)
+PASS
+ok  	medai/internal/cintegration	1.059s
+ scope | dept_id |   state   | revision 
+-------+---------+-----------+----------
+ A     | X       | CONFIRMED | 2
+ B     | X       | NEW       | 1
+(2 rows)
+
+ review_rows 
+-------------
+           1
+(1 row)
+
+=== RUN   TestPGWorkorderPerformance
+    workorder_perf_test.go:97: synthetic single HTTP 100/100: nearest-rank P95 1.133 ms; batch HTTP 20 x 500: 10000 cases, 1000 hits persisted, elapsed 2275.567 ms
+--- PASS: TestPGWorkorderPerformance (2.37s)
+PASS
+ok  	medai/internal/cintegration	3.380s
