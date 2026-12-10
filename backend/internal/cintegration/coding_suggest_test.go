@@ -52,11 +52,11 @@ func TestCodingSuggestVertical(t *testing.T) {
 	}
 	req := `{"requestId":"x1","patientRef":"synthetic-1"}`
 	if st, _ := call("/api/v1/coding/suggest", req, "", ""); st != 401 || calls.Load() != 0 {
-		t.Fatal(st, calls)
+		t.Fatal(st, calls.Load())
 	}
 	st, out := call("/api/v1/coding/suggest", req, "yes", "")
 	if st != 200 || calls.Load() != 1 {
-		t.Fatal(st, out, calls)
+		t.Fatal(st, out, calls.Load())
 	}
 	data := out["data"].(map[string]any)
 	if data["suggestionId"] != "x1" || data["modelVersion"] != "mock-v1" || data["evidenceRef"] != "fixture" {
