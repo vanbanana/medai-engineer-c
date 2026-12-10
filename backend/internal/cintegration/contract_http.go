@@ -16,9 +16,7 @@ func (s Server) registerContractRoutes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/v1/audit/appeals", func(w http.ResponseWriter, r *http.Request) {
 		respond(w, r, time.Now(), 503, 90001, "trusted appeal orchestration unavailable", nil)
 	})
-	m.HandleFunc("POST /api/v1/coding/suggest", func(w http.ResponseWriter, r *http.Request) {
-		respond(w, r, time.Now(), 503, 50001, "model integration unavailable", nil)
-	})
+	m.HandleFunc("POST /api/v1/coding/suggest", s.suggestCoding)
 	m.HandleFunc("GET /api/v1/group/analysis", func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()
 		q := r.URL.Query()

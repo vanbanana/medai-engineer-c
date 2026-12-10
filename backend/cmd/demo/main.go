@@ -5,6 +5,7 @@ import (
 	"medai/internal/cintegration"
 	"medai/internal/d2audit"
 	"medai/internal/d3group"
+	"medai/internal/d4coding"
 	"net/http"
 	"os"
 	"time"
@@ -53,7 +54,16 @@ func main() {
 		address = "127.0.0.1:8081"
 	}
 	slog.Info("synthetic demo", "address", address)
-	s := &http.Server{Addr: address, Handler: (cintegration.Server{Audit: a, Group: g, Hierarchy: registry, Facts: facts}).Handler(), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 10 * time.Second}
+	integration := cintegration.Server{Audit: a, Group: g, Hierarchy: registry, Facts: facts}
+	if os.Getenv("DEMO_CODING_MOCK") == "1" {
+		// Synthetic-only isolated local demo; no production authentication.
+		integration.Coding = d4coding.NewCodingProxy(nil)
+		integration.CodingSuggest = d4coding.SyntheticSuggestion
+		integration.CodingPrincipal = func(_ *http.Request) (d4coding.Principal, bool) {
+			return d4coding.Principal{Tenant: "demo", Actor: "demo-reviewer"}, true
+		}
+	}
+	s := &http.Server{Addr: address, Handler: integration.Handler(), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 10 * time.Second, WriteTimeout: 10 * time.Second}
 	fail(s.ListenAndServe())
 }
 func fail(e error) { slog.Error("demo stopped", "err", e); os.Exit(1) }

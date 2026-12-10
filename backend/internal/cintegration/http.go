@@ -20,6 +20,7 @@ type Server struct {
 	Facts           *d3group.Facts
 	Coding          *d4coding.CodingProxy
 	CodingPrincipal func(*http.Request) (d4coding.Principal, bool)
+	CodingSuggest   d4coding.SuggestionProvider
 }
 type envelope struct {
 	Code    int    `json:"code"`
