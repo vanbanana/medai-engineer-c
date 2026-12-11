@@ -1,0 +1,18 @@
+go: downloading github.com/lib/pq v1.10.9
+go: downloading github.com/expr-lang/expr v1.16.9
+go: downloading gopkg.in/yaml.v3 v3.0.1
+	medai/cmd/analytics-demo		coverage: 0.0% of statements
+	medai/cmd/demo		coverage: 0.0% of statements
+	medai/cmd/qa-audit		coverage: 0.0% of statements
+	medai/cmd/official-reference		coverage: 0.0% of statements
+	medai/cmd/regional-reference		coverage: 0.0% of statements
+	medai/cmd/official-catalog		coverage: 0.0% of statements
+ok  	medai/internal/cintegration	1.062s	coverage: 25.3% of statements
+ok  	medai/internal/d2audit	1.232s	coverage: 62.0% of statements
+ok  	medai/internal/d3group	1.020s	coverage: 58.6% of statements
+ok  	medai/internal/d3group/catalog	7.551s	coverage: 79.6% of statements
+ok  	medai/internal/d3group/official	1.019s	coverage: 83.9% of statements
+ok  	medai/internal/d3group/regional	1.159s	coverage: 60.8% of statements
+ok  	medai/internal/d4coding	1.015s	coverage: 86.5% of statements
+
+Go race-cover/vet/build: exit 0. Python QA: 5/5; v0.21 alternate evidence cmp: PASS. Regional source rebuild cmp: PASS; actual HTTP: 14/14. Independent review: 4428 rows matched source; Fuzhou subsequent revision not imported, original snapshot only. Default Go suite does not repeat opt-in PG/CH integration.

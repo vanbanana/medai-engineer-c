@@ -53,3 +53,5 @@ physical source rows (including headings), exact cell/pipe-token query,
 pagination, source SHA and row position, actual local HTTP + HTML. Independent
 all-cell parity comparison passed. Original 24/26, 0/13 unchanged; no
 clinical labels, new grouping logic, or payment.
+
+v0.23: Public local regional reference catalogue with explicit region/version/category and date-level availability, full source row parity. Clinical accuracy/payment still unverified. 24/26 local engineering; formal 0/13.

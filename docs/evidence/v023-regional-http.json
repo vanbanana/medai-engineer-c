@@ -1,0 +1,396 @@
+[
+  {
+    "request": {
+      "region": "FUZHOU",
+      "version": "DRG-2.0-2025",
+      "kind": "DRG",
+      "code": "0000",
+      "knownOn": "2025-06-07"
+    },
+    "status": 200,
+    "response": {
+      "region": "FUZHOU",
+      "version": "DRG-2.0-2025",
+      "knownOn": "2025-06-07",
+      "effective": "2025-01-01",
+      "published": "2025-06-06",
+      "issued": "2025-05-16",
+      "sourceSha256": "19fea123d84ca3d28bcb7babc31aeba6f769665c165b64b1d64c882a6575fe4b",
+      "sourceUrl": "https://ybj.fuzhou.gov.cn/zwgk/zfxxgk/gkml/zcwj/202506/P020250606617132773054.pdf",
+      "row": {
+        "kind": "DRG",
+        "code": "0000",
+        "ordinal": 1,
+        "page": 1,
+        "sheet": null,
+        "measure": "WEIGHT",
+        "value": "0.2084",
+        "category": "REGULAR"
+      },
+      "paymentCents": null,
+      "clinicalValidated": false
+    }
+  },
+  {
+    "request": {
+      "region": "FUZHOU",
+      "version": "DRG-2.0-2025",
+      "kind": "DRG",
+      "code": "AA19",
+      "knownOn": "2025-06-07"
+    },
+    "status": 200,
+    "response": {
+      "region": "FUZHOU",
+      "version": "DRG-2.0-2025",
+      "knownOn": "2025-06-07",
+      "effective": "2025-01-01",
+      "published": "2025-06-06",
+      "issued": "2025-05-16",
+      "sourceSha256": "19fea123d84ca3d28bcb7babc31aeba6f769665c165b64b1d64c882a6575fe4b",
+      "sourceUrl": "https://ybj.fuzhou.gov.cn/zwgk/zfxxgk/gkml/zcwj/202506/P020250606617132773054.pdf",
+      "row": {
+        "kind": "DRG",
+        "code": "AA19",
+        "ordinal": 2,
+        "page": 1,
+        "sheet": null,
+        "measure": "ACTUAL_COST",
+        "value": null,
+        "category": "REGULAR"
+      },
+      "paymentCents": null,
+      "clinicalValidated": false
+    }
+  },
+  {
+    "request": {
+      "region": "FUZHOU",
+      "version": "DRG-2.0-2025",
+      "kind": "DRG",
+      "code": "TR19",
+      "knownOn": "2025-06-07"
+    },
+    "status": 200,
+    "response": {
+      "region": "FUZHOU",
+      "version": "DRG-2.0-2025",
+      "knownOn": "2025-06-07",
+      "effective": "2025-01-01",
+      "published": "2025-06-06",
+      "issued": "2025-05-16",
+      "sourceSha256": "19fea123d84ca3d28bcb7babc31aeba6f769665c165b64b1d64c882a6575fe4b",
+      "sourceUrl": "https://ybj.fuzhou.gov.cn/zwgk/zfxxgk/gkml/zcwj/202506/P020250606617132773054.pdf",
+      "row": {
+        "kind": "DRG",
+        "code": "TR19",
+        "ordinal": 758,
+        "page": 21,
+        "sheet": null,
+        "measure": "PER_DAY",
+        "value": null,
+        "category": "REGULAR"
+      },
+      "paymentCents": null,
+      "clinicalValidated": false
+    }
+  },
+  {
+    "request": {
+      "region": "FUZHOU",
+      "version": "DRG-2.0-2025",
+      "kind": "DRG",
+      "code": "IB13",
+      "knownOn": "2025-06-07"
+    },
+    "status": 200,
+    "response": {
+      "region": "FUZHOU",
+      "version": "DRG-2.0-2025",
+      "knownOn": "2025-06-07",
+      "effective": "2025-01-01",
+      "published": "2025-06-06",
+      "issued": "2025-05-16",
+      "sourceSha256": "19fea123d84ca3d28bcb7babc31aeba6f769665c165b64b1d64c882a6575fe4b",
+      "sourceUrl": "https://ybj.fuzhou.gov.cn/zwgk/zfxxgk/gkml/zcwj/202506/P020250606617132773054.pdf",
+      "row": {
+        "kind": "DRG",
+        "code": "IB13",
+        "ordinal": 408,
+        "page": 12,
+        "sheet": null,
+        "measure": "WEIGHT",
+        "value": "4.4266",
+        "category": "DIFFICULT"
+      },
+      "paymentCents": null,
+      "clinicalValidated": false
+    }
+  },
+  {
+    "request": {
+      "region": "FUZHOU",
+      "version": "DRG-2.0-2025",
+      "kind": "DRG",
+      "code": "ZZ15",
+      "knownOn": "2025-06-07"
+    },
+    "status": 200,
+    "response": {
+      "region": "FUZHOU",
+      "version": "DRG-2.0-2025",
+      "knownOn": "2025-06-07",
+      "effective": "2025-01-01",
+      "published": "2025-06-06",
+      "issued": "2025-05-16",
+      "sourceSha256": "19fea123d84ca3d28bcb7babc31aeba6f769665c165b64b1d64c882a6575fe4b",
+      "sourceUrl": "https://ybj.fuzhou.gov.cn/zwgk/zfxxgk/gkml/zcwj/202506/P020250606617132773054.pdf",
+      "row": {
+        "kind": "DRG",
+        "code": "ZZ15",
+        "ordinal": 839,
+        "page": 23,
+        "sheet": null,
+        "measure": "WEIGHT",
+        "value": "0.7934",
+        "category": "REGULAR"
+      },
+      "paymentCents": null,
+      "clinicalValidated": false
+    }
+  },
+  {
+    "request": {
+      "region": "EZHOU",
+      "version": "DIP-2026",
+      "kind": "CORE",
+      "code": "A02.0",
+      "knownOn": "2026-11-19"
+    },
+    "status": 200,
+    "response": {
+      "region": "EZHOU",
+      "version": "DIP-2026",
+      "knownOn": "2026-11-19",
+      "effective": "2026-01-01",
+      "published": "2026-11-18",
+      "issued": "2026-11-18",
+      "sourceSha256": "ad4f0de10fdf78050bad984cc97fea68acdd4ce02778d35c0536d8c367d72a38",
+      "sourceUrl": "https://ybj.ezhou.gov.cn/xwzx/tzgg/202611/P020261119339686914834.xlsx",
+      "row": {
+        "kind": "CORE",
+        "code": "A02.0",
+        "ordinal": 4,
+        "page": null,
+        "sheet": "核心病种2463组",
+        "measure": "BASE_POINTS",
+        "value": "579.31",
+        "category": "CORE"
+      },
+      "paymentCents": null,
+      "clinicalValidated": false
+    }
+  },
+  {
+    "request": {
+      "region": "EZHOU",
+      "version": "DIP-2026",
+      "kind": "COMPREHENSIVE",
+      "code": "A-BSZL",
+      "knownOn": "2026-11-19"
+    },
+    "status": 200,
+    "response": {
+      "region": "EZHOU",
+      "version": "DIP-2026",
+      "knownOn": "2026-11-19",
+      "effective": "2026-01-01",
+      "published": "2026-11-18",
+      "issued": "2026-11-18",
+      "sourceSha256": "ad4f0de10fdf78050bad984cc97fea68acdd4ce02778d35c0536d8c367d72a38",
+      "sourceUrl": "https://ybj.ezhou.gov.cn/xwzx/tzgg/202611/P020261119339686914834.xlsx",
+      "row": {
+        "kind": "COMPREHENSIVE",
+        "code": "A-BSZL",
+        "ordinal": 4,
+        "page": null,
+        "sheet": "综合病种1066组",
+        "measure": "BASE_POINTS",
+        "value": "715.08",
+        "category": "COMPREHENSIVE"
+      },
+      "paymentCents": null,
+      "clinicalValidated": false
+    }
+  },
+  {
+    "request": {
+      "region": "EZHOU",
+      "version": "DIP-2026",
+      "kind": "BASIC",
+      "code": "K12.1",
+      "knownOn": "2026-11-19"
+    },
+    "status": 200,
+    "response": {
+      "region": "EZHOU",
+      "version": "DIP-2026",
+      "knownOn": "2026-11-19",
+      "effective": "2026-01-01",
+      "published": "2026-11-18",
+      "issued": "2026-11-18",
+      "sourceSha256": "ad4f0de10fdf78050bad984cc97fea68acdd4ce02778d35c0536d8c367d72a38",
+      "sourceUrl": "https://ybj.ezhou.gov.cn/xwzx/tzgg/202611/P020261119339686914834.xlsx",
+      "row": {
+        "kind": "BASIC",
+        "code": "K12.1",
+        "ordinal": 4,
+        "page": null,
+        "sheet": "基层病种",
+        "measure": "BASIC_POINTS",
+        "value": "211.113",
+        "category": "BASIC"
+      },
+      "paymentCents": null,
+      "clinicalValidated": false
+    }
+  },
+  {
+    "request": {
+      "region": "EZHOU",
+      "version": "DIP-2026",
+      "kind": "CORE",
+      "code": "A-BSZL",
+      "knownOn": "2026-11-19"
+    },
+    "status": 404,
+    "response": {
+      "region": "EZHOU",
+      "version": "DIP-2026",
+      "knownOn": "2026-11-19",
+      "effective": "2026-01-01",
+      "published": "2026-11-18",
+      "issued": "2026-11-18",
+      "sourceSha256": "ad4f0de10fdf78050bad984cc97fea68acdd4ce02778d35c0536d8c367d72a38",
+      "sourceUrl": "https://ybj.ezhou.gov.cn/xwzx/tzgg/202611/P020261119339686914834.xlsx",
+      "row": null,
+      "paymentCents": null,
+      "clinicalValidated": false
+    }
+  },
+  {
+    "request": {
+      "region": "EZHOU",
+      "version": "DIP-2026",
+      "kind": "CORE",
+      "code": "A02.0",
+      "knownOn": "2026-11-18"
+    },
+    "status": 404,
+    "response": {
+      "region": "EZHOU",
+      "version": "DIP-2026",
+      "knownOn": "2026-11-18",
+      "effective": "2026-01-01",
+      "published": "2026-11-18",
+      "issued": "2026-11-18",
+      "sourceSha256": "ad4f0de10fdf78050bad984cc97fea68acdd4ce02778d35c0536d8c367d72a38",
+      "sourceUrl": "https://ybj.ezhou.gov.cn/xwzx/tzgg/202611/P020261119339686914834.xlsx",
+      "row": null,
+      "paymentCents": null,
+      "clinicalValidated": false
+    }
+  },
+  {
+    "request": {
+      "region": "FUZHOU",
+      "version": "DRG-2.0-2025",
+      "kind": "DRG",
+      "code": "AA19",
+      "knownOn": "2025-06-06"
+    },
+    "status": 404,
+    "response": {
+      "region": "FUZHOU",
+      "version": "DRG-2.0-2025",
+      "knownOn": "2025-06-06",
+      "effective": "2025-01-01",
+      "published": "2025-06-06",
+      "issued": "2025-05-16",
+      "sourceSha256": "19fea123d84ca3d28bcb7babc31aeba6f769665c165b64b1d64c882a6575fe4b",
+      "sourceUrl": "https://ybj.fuzhou.gov.cn/zwgk/zfxxgk/gkml/zcwj/202506/P020250606617132773054.pdf",
+      "row": null,
+      "paymentCents": null,
+      "clinicalValidated": false
+    }
+  },
+  {
+    "request": {
+      "region": "FUZHOU",
+      "version": "NHSA-3.0",
+      "kind": "DRG",
+      "code": "AA19",
+      "knownOn": "2026-12-01"
+    },
+    "status": 404,
+    "response": {
+      "region": "FUZHOU",
+      "version": "NHSA-3.0",
+      "knownOn": "2026-12-01",
+      "effective": "",
+      "published": "",
+      "issued": "",
+      "sourceSha256": "",
+      "sourceUrl": "",
+      "row": null,
+      "paymentCents": null,
+      "clinicalValidated": false
+    }
+  },
+  {
+    "request": {
+      "region": "EZHOU",
+      "version": "DRG-2.0-2025",
+      "kind": "DRG",
+      "code": "AA19",
+      "knownOn": "2026-12-01"
+    },
+    "status": 404,
+    "response": {
+      "region": "EZHOU",
+      "version": "DRG-2.0-2025",
+      "knownOn": "2026-12-01",
+      "effective": "",
+      "published": "",
+      "issued": "",
+      "sourceSha256": "",
+      "sourceUrl": "",
+      "row": null,
+      "paymentCents": null,
+      "clinicalValidated": false
+    }
+  },
+  {
+    "request": {
+      "region": "FUZHOU",
+      "version": "DRG-2.0-2025",
+      "kind": "DRG",
+      "code": "aa19",
+      "knownOn": "2025-06-07"
+    },
+    "status": 404,
+    "response": {
+      "region": "FUZHOU",
+      "version": "DRG-2.0-2025",
+      "knownOn": "2025-06-07",
+      "effective": "2025-01-01",
+      "published": "2025-06-06",
+      "issued": "2025-05-16",
+      "sourceSha256": "19fea123d84ca3d28bcb7babc31aeba6f769665c165b64b1d64c882a6575fe4b",
+      "sourceUrl": "https://ybj.fuzhou.gov.cn/zwgk/zfxxgk/gkml/zcwj/202506/P020250606617132773054.pdf",
+      "row": null,
+      "paymentCents": null,
+      "clinicalValidated": false
+    }
+  }
+]

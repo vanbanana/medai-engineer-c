@@ -31,3 +31,5 @@
 - [QA课程替代 v0.21](07-quality/alternative-qa-v021.md)
 
 - [国家官方配置只读目录 v0.22](04-d3-group/national-catalog-v022.md)
+
+- [真实地方参考配置 v0.23](04-d3-group/regional-reference-v023.md)
