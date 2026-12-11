@@ -1,0 +1,248 @@
+[
+  {
+    "id": "clean",
+    "case": {
+      "current": {
+        "patientRef": "synthetic-gold",
+        "deptId": "X",
+        "admitDate": "2026-01-01",
+        "dischargeDate": "2026-01-05",
+        "diagCodes": [
+          "DEMO-DX"
+        ],
+        "age": 54
+      },
+      "details": [
+        {
+          "id": "line-1",
+          "itemCode": "DEMO-X",
+          "itemName": "demo",
+          "itemType": "SERVICE",
+          "qty": 1,
+          "amount": 100,
+          "serviceDate": "2026-01-02"
+        }
+      ]
+    }
+  },
+  {
+    "id": "exact-boundaries",
+    "case": {
+      "current": {
+        "patientRef": "synthetic-gold",
+        "deptId": "X",
+        "admitDate": "2026-01-01",
+        "dischargeDate": "2026-01-05",
+        "diagCodes": [
+          "DEMO-DX"
+        ],
+        "age": 54
+      },
+      "details": [
+        {
+          "id": "line-1",
+          "itemCode": "DEMO-X",
+          "itemName": "demo",
+          "itemType": "SERVICE",
+          "qty": 100000,
+          "amount": 100000000,
+          "serviceDate": "2026-01-01"
+        }
+      ]
+    }
+  },
+  {
+    "id": "zero-qty-nonzero-amount",
+    "case": {
+      "current": {
+        "patientRef": "synthetic-gold",
+        "deptId": "X",
+        "admitDate": "2026-01-01",
+        "dischargeDate": "2026-01-05",
+        "diagCodes": [
+          "DEMO-DX"
+        ],
+        "age": 54
+      },
+      "details": [
+        {
+          "id": "line-1",
+          "itemCode": "DEMO-X",
+          "itemName": "demo",
+          "itemType": "SERVICE",
+          "qty": 0,
+          "amount": 100,
+          "serviceDate": "2026-01-02"
+        }
+      ]
+    }
+  },
+  {
+    "id": "zero-both",
+    "case": {
+      "current": {
+        "patientRef": "synthetic-gold",
+        "deptId": "X",
+        "admitDate": "2026-01-01",
+        "dischargeDate": "2026-01-05",
+        "diagCodes": [
+          "DEMO-DX"
+        ],
+        "age": 54
+      },
+      "details": [
+        {
+          "id": "line-1",
+          "itemCode": "DEMO-X",
+          "itemName": "demo",
+          "itemType": "SERVICE",
+          "qty": 0,
+          "amount": 0,
+          "serviceDate": "2026-01-02"
+        }
+      ]
+    }
+  },
+  {
+    "id": "negative-and-age",
+    "case": {
+      "current": {
+        "patientRef": "synthetic-gold",
+        "deptId": "X",
+        "admitDate": "2026-01-01",
+        "dischargeDate": "2026-01-05",
+        "diagCodes": [
+          "DEMO-DX"
+        ],
+        "age": 131
+      },
+      "details": [
+        {
+          "id": "line-1",
+          "itemCode": "DEMO-X",
+          "itemName": "demo",
+          "itemType": "SERVICE",
+          "qty": -1,
+          "amount": -1,
+          "serviceDate": "2026-01-02"
+        }
+      ]
+    }
+  },
+  {
+    "id": "before-admit",
+    "case": {
+      "current": {
+        "patientRef": "synthetic-gold",
+        "deptId": "X",
+        "admitDate": "2026-01-01",
+        "dischargeDate": "2026-01-05",
+        "diagCodes": [
+          "DEMO-DX"
+        ],
+        "age": 54
+      },
+      "details": [
+        {
+          "id": "line-1",
+          "itemCode": "DEMO-X",
+          "itemName": "demo",
+          "itemType": "SERVICE",
+          "qty": 1,
+          "amount": 100,
+          "serviceDate": "2025-12-31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "after-discharge",
+    "case": {
+      "current": {
+        "patientRef": "synthetic-gold",
+        "deptId": "X",
+        "admitDate": "2026-01-01",
+        "dischargeDate": "2026-01-05",
+        "diagCodes": [
+          "DEMO-DX"
+        ],
+        "age": 54
+      },
+      "details": [
+        {
+          "id": "line-1",
+          "itemCode": "DEMO-X",
+          "itemName": "demo",
+          "itemType": "SERVICE",
+          "qty": 1,
+          "amount": 100,
+          "serviceDate": "2026-01-06"
+        }
+      ]
+    }
+  },
+  {
+    "id": "missing-fields",
+    "case": {
+      "current": {
+        "patientRef": "synthetic-gold",
+        "deptId": "X",
+        "admitDate": "",
+        "dischargeDate": "",
+        "diagCodes": [],
+        "age": 54
+      },
+      "details": [
+        {
+          "id": "line-1",
+          "itemCode": "DEMO-X",
+          "itemName": "demo",
+          "itemType": "SERVICE",
+          "qty": 1,
+          "amount": 100,
+          "serviceDate": ""
+        }
+      ]
+    }
+  },
+  {
+    "id": "multi-invalid",
+    "case": {
+      "current": {
+        "patientRef": "synthetic-gold",
+        "deptId": "X",
+        "admitDate": "2026-01-01",
+        "dischargeDate": "2026-01-05",
+        "diagCodes": [
+          "DEMO-DX"
+        ],
+        "age": 54
+      },
+      "details": [
+        {
+          "id": "a b\tb",
+          "itemCode": "A B\tC",
+          "itemName": " ",
+          "itemType": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "qty": 100001,
+          "amount": 100000001,
+          "serviceDate": "2026-01-02"
+        }
+      ]
+    }
+  },
+  {
+    "id": "empty-and-inverted",
+    "case": {
+      "current": {
+        "patientRef": "synthetic-gold",
+        "deptId": "X",
+        "admitDate": "2026-01-01",
+        "dischargeDate": "2025-12-31",
+        "diagCodes": [],
+        "age": -1
+      },
+      "details": []
+    }
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {"id":"drg-aa1","mode":"DRG","operation":"33.6x00","expected":"AA19","sourceRow":3},
+  {"id":"drg-aa2","mode":"DRG","operation":"33.5000x001","expected":"AA29","sourceRow":4},
+  {"id":"drg-aa3","mode":"DRG","operation":"37.5100","expected":"AA39","sourceRow":5},
+  {"id":"drg-ab1","mode":"DRG","operation":"50.5902","expected":"AB19","sourceRow":6},
+  {"id":"drg-ab2","mode":"DRG","operation":"50.5100x002","expected":"AB29","sourceRow":7},
+  {"id":"dip-xq1","mode":"DIP","operation":"33.6x00","expected":"XQ/1","sourceRow":4},
+  {"id":"dip-xq2","mode":"DIP","operation":"37.5100x001","expected":"XQ/2","sourceRow":5},
+  {"id":"dip-xq3","mode":"DIP","operation":"50.5902","expected":"XQ/3","sourceRow":6},
+  {"id":"dip-xq4","mode":"DIP","operation":"50.5100x002","expected":"XQ/4","sourceRow":7},
+  {"id":"dip-xq5","mode":"DIP","operation":"52.8200","expected":"XQ/5","sourceRow":8},
+  {"id":"dip-xq6","mode":"DIP","operation":"55.6901","expected":"XQ/6","sourceRow":9},
+  {"id":"dip-xq7","mode":"DIP","operation":"33.5200","expected":"XQ/7","sourceRow":10},
+  {"id":"dip-xq8","mode":"DIP","operation":"41.0800x001","expected":"XQ/8","sourceRow":11},
+  {"id":"dip-xq9","mode":"DIP","operation":"41.0600","expected":"XQ/9","sourceRow":12},
+  {"id":"dip-xq10","mode":"DIP","operation":"41.0701","expected":"XQ/10","sourceRow":13}
+]

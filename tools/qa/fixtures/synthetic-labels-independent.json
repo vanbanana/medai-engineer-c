@@ -1,0 +1,75 @@
+[
+  {
+    "id": "clean",
+    "expectedHits": []
+  },
+  {
+    "id": "exact-boundaries",
+    "expectedHits": []
+  },
+  {
+    "id": "zero-qty-nonzero-amount",
+    "expectedHits": [
+      "DEMO-005",
+      "DEMO-021"
+    ]
+  },
+  {
+    "id": "zero-both",
+    "expectedHits": [
+      "DEMO-005"
+    ]
+  },
+  {
+    "id": "negative-and-age",
+    "expectedHits": [
+      "DEMO-006",
+      "DEMO-007",
+      "DEMO-029"
+    ]
+  },
+  {
+    "id": "before-admit",
+    "expectedHits": [
+      "DEMO-014"
+    ]
+  },
+  {
+    "id": "after-discharge",
+    "expectedHits": [
+      "DEMO-015"
+    ]
+  },
+  {
+    "id": "missing-fields",
+    "expectedHits": [
+      "DEMO-008",
+      "DEMO-025",
+      "DEMO-026",
+      "DEMO-027"
+    ]
+  },
+  {
+    "id": "multi-invalid",
+    "expectedHits": [
+      "DEMO-009",
+      "DEMO-010",
+      "DEMO-011",
+      "DEMO-012",
+      "DEMO-013",
+      "DEMO-020",
+      "DEMO-022",
+      "DEMO-023",
+      "DEMO-024"
+    ]
+  },
+  {
+    "id": "empty-and-inverted",
+    "expectedHits": [
+      "DEMO-025",
+      "DEMO-028",
+      "DEMO-029",
+      "DEMO-030"
+    ]
+  }
+]
