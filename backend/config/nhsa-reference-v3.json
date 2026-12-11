@@ -1,0 +1,554 @@
+{
+  "version": "NHSA-3.0-corrected-2026-09-12-reference-prefix",
+  "sourceDrg": "aae8c10f7a5bb5317898c5ef763b7beeec1d7f863da286269d4dc4dd186e2e1f",
+  "sourceDip": "dec2b17b8f277bec8153d8d8922380e8145ca420dc90758bcb45ad2a98a5dc7d",
+  "clinicalValidated": false,
+  "workbookPhysicalRows": {
+    "DRG": {
+      "MDC": 29,
+      "ADRG": 539,
+      "DRG": 872,
+      "集合": 106838,
+      "CC": 7919,
+      "排除表": 21037
+    },
+    "DIP": {
+      "一、先期分组": 23,
+      "二、并项规则下的核心病种": 1736,
+      "三、诊断辅助细分-烧伤类病种": 28,
+      "三、诊断辅助细分-肿瘤类病种": 44,
+      "三、诊断辅助细分-结核类病种": 48,
+      "附表—结核耐药诊断": 50,
+      "四、基础规则下的核心病种": 3270,
+      "五、不纳入分组的主要诊断": 4745,
+      "五、不纳入分组的主要手术操作": 4113,
+      "六、基层病种": 129
+    }
+  },
+  "drg": [
+    {
+      "mdc": "MDCA",
+      "adrg": "AA1",
+      "drgCode": "AA19",
+      "name": "心肺移植",
+      "operations": [
+        "33.6x00"
+      ],
+      "evidence": [
+        {
+          "sheet": "MDC",
+          "row": 3,
+          "fields": {
+            "code": "MDCA",
+            "order": "1"
+          }
+        },
+        {
+          "sheet": "ADRG",
+          "row": 3,
+          "fields": {
+            "code": "AA1",
+            "rule": "ZYSS in OP_AA1"
+          }
+        },
+        {
+          "sheet": "集合",
+          "row": 2,
+          "fields": {
+            "set": "OP_AA1",
+            "operation": "33.6x00"
+          }
+        },
+        {
+          "sheet": "DRG",
+          "row": 3,
+          "fields": {
+            "code": "AA19",
+            "adrg": "AA1"
+          }
+        }
+      ]
+    },
+    {
+      "mdc": "MDCA",
+      "adrg": "AA2",
+      "drgCode": "AA29",
+      "name": "肺移植",
+      "operations": [
+        "33.5000",
+        "33.5000x001",
+        "33.5100",
+        "33.5200"
+      ],
+      "evidence": [
+        {
+          "sheet": "MDC",
+          "row": 3,
+          "fields": {
+            "code": "MDCA",
+            "order": "1"
+          }
+        },
+        {
+          "sheet": "ADRG",
+          "row": 4,
+          "fields": {
+            "code": "AA2",
+            "rule": "ZYSS in OP_AA2"
+          }
+        },
+        {
+          "sheet": "集合",
+          "row": 3,
+          "fields": {
+            "set": "OP_AA2",
+            "operation": "33.5000"
+          }
+        },
+        {
+          "sheet": "集合",
+          "row": 4,
+          "fields": {
+            "set": "OP_AA2",
+            "operation": "33.5000x001"
+          }
+        },
+        {
+          "sheet": "集合",
+          "row": 5,
+          "fields": {
+            "set": "OP_AA2",
+            "operation": "33.5100"
+          }
+        },
+        {
+          "sheet": "集合",
+          "row": 6,
+          "fields": {
+            "set": "OP_AA2",
+            "operation": "33.5200"
+          }
+        },
+        {
+          "sheet": "DRG",
+          "row": 4,
+          "fields": {
+            "code": "AA29",
+            "adrg": "AA2"
+          }
+        }
+      ]
+    },
+    {
+      "mdc": "MDCA",
+      "adrg": "AA3",
+      "drgCode": "AA39",
+      "name": "心脏移植",
+      "operations": [
+        "37.5100",
+        "37.5100x001"
+      ],
+      "evidence": [
+        {
+          "sheet": "MDC",
+          "row": 3,
+          "fields": {
+            "code": "MDCA",
+            "order": "1"
+          }
+        },
+        {
+          "sheet": "ADRG",
+          "row": 5,
+          "fields": {
+            "code": "AA3",
+            "rule": "ZYSS in OP_AA3"
+          }
+        },
+        {
+          "sheet": "集合",
+          "row": 7,
+          "fields": {
+            "set": "OP_AA3",
+            "operation": "37.5100"
+          }
+        },
+        {
+          "sheet": "集合",
+          "row": 8,
+          "fields": {
+            "set": "OP_AA3",
+            "operation": "37.5100x001"
+          }
+        },
+        {
+          "sheet": "DRG",
+          "row": 5,
+          "fields": {
+            "code": "AA39",
+            "adrg": "AA3"
+          }
+        }
+      ]
+    },
+    {
+      "mdc": "MDCA",
+      "adrg": "AB1",
+      "drgCode": "AB19",
+      "name": "同种异体肝移植",
+      "operations": [
+        "50.5100",
+        "50.5100x001",
+        "50.5900x001",
+        "50.5900x004",
+        "50.5900x005",
+        "50.5901",
+        "50.5902"
+      ],
+      "evidence": [
+        {
+          "sheet": "MDC",
+          "row": 3,
+          "fields": {
+            "code": "MDCA",
+            "order": "1"
+          }
+        },
+        {
+          "sheet": "ADRG",
+          "row": 6,
+          "fields": {
+            "code": "AB1",
+            "rule": "ZYSS in OP_AB1"
+          }
+        },
+        {
+          "sheet": "集合",
+          "row": 9,
+          "fields": {
+            "set": "OP_AB1",
+            "operation": "50.5100"
+          }
+        },
+        {
+          "sheet": "集合",
+          "row": 10,
+          "fields": {
+            "set": "OP_AB1",
+            "operation": "50.5100x001"
+          }
+        },
+        {
+          "sheet": "集合",
+          "row": 11,
+          "fields": {
+            "set": "OP_AB1",
+            "operation": "50.5900x001"
+          }
+        },
+        {
+          "sheet": "集合",
+          "row": 12,
+          "fields": {
+            "set": "OP_AB1",
+            "operation": "50.5900x004"
+          }
+        },
+        {
+          "sheet": "集合",
+          "row": 13,
+          "fields": {
+            "set": "OP_AB1",
+            "operation": "50.5900x005"
+          }
+        },
+        {
+          "sheet": "集合",
+          "row": 14,
+          "fields": {
+            "set": "OP_AB1",
+            "operation": "50.5901"
+          }
+        },
+        {
+          "sheet": "集合",
+          "row": 15,
+          "fields": {
+            "set": "OP_AB1",
+            "operation": "50.5902"
+          }
+        },
+        {
+          "sheet": "DRG",
+          "row": 6,
+          "fields": {
+            "code": "AB19",
+            "adrg": "AB1"
+          }
+        }
+      ]
+    },
+    {
+      "mdc": "MDCA",
+      "adrg": "AB2",
+      "drgCode": "AB29",
+      "name": "同种自体肝移植",
+      "operations": [
+        "50.5100x002"
+      ],
+      "evidence": [
+        {
+          "sheet": "MDC",
+          "row": 3,
+          "fields": {
+            "code": "MDCA",
+            "order": "1"
+          }
+        },
+        {
+          "sheet": "ADRG",
+          "row": 7,
+          "fields": {
+            "code": "AB2",
+            "rule": "ZYSS in OP_AB2"
+          }
+        },
+        {
+          "sheet": "集合",
+          "row": 16,
+          "fields": {
+            "set": "OP_AB2",
+            "operation": "50.5100x002"
+          }
+        },
+        {
+          "sheet": "DRG",
+          "row": 7,
+          "fields": {
+            "code": "AB29",
+            "adrg": "AB2"
+          }
+        }
+      ]
+    }
+  ],
+  "dip": [
+    {
+      "category": "XQ",
+      "serial": 1,
+      "name": "心肺移植",
+      "operations": [
+        "33.6x00"
+      ],
+      "evidence": [
+        {
+          "sheet": "一、先期分组",
+          "row": 4,
+          "fields": {
+            "category": "XQ",
+            "serial": "1",
+            "diagnosis": "所有诊断",
+            "operation": "33.6x00"
+          }
+        }
+      ]
+    },
+    {
+      "category": "XQ",
+      "serial": 2,
+      "name": "心脏移植",
+      "operations": [
+        "37.5100",
+        "37.5100x001"
+      ],
+      "evidence": [
+        {
+          "sheet": "一、先期分组",
+          "row": 5,
+          "fields": {
+            "category": "XQ",
+            "serial": "2",
+            "diagnosis": "所有诊断",
+            "operation": "37.5100|37.5100x001"
+          }
+        }
+      ]
+    },
+    {
+      "category": "XQ",
+      "serial": 3,
+      "name": "同种异体肝移植",
+      "operations": [
+        "50.5100",
+        "50.5100x001",
+        "50.5900x001",
+        "50.5900x004",
+        "50.5900x005",
+        "50.5901",
+        "50.5902"
+      ],
+      "evidence": [
+        {
+          "sheet": "一、先期分组",
+          "row": 6,
+          "fields": {
+            "category": "XQ",
+            "serial": "3",
+            "diagnosis": "所有诊断",
+            "operation": "50.5100|50.5100x001|50.5900x001|50.5900x004|50.5900x005|50.5901|50.5902"
+          }
+        }
+      ]
+    },
+    {
+      "category": "XQ",
+      "serial": 4,
+      "name": "同种自体肝移植",
+      "operations": [
+        "50.5100x002"
+      ],
+      "evidence": [
+        {
+          "sheet": "一、先期分组",
+          "row": 7,
+          "fields": {
+            "category": "XQ",
+            "serial": "4",
+            "diagnosis": "所有诊断",
+            "operation": "50.5100x002"
+          }
+        }
+      ]
+    },
+    {
+      "category": "XQ",
+      "serial": 5,
+      "name": "胰腺移植",
+      "operations": [
+        "52.8200",
+        "52.8300"
+      ],
+      "evidence": [
+        {
+          "sheet": "一、先期分组",
+          "row": 8,
+          "fields": {
+            "category": "XQ",
+            "serial": "5",
+            "diagnosis": "所有诊断",
+            "operation": "52.8200|52.8300"
+          }
+        }
+      ]
+    },
+    {
+      "category": "XQ",
+      "serial": 6,
+      "name": "肾移植",
+      "operations": [
+        "55.6100",
+        "55.6901"
+      ],
+      "evidence": [
+        {
+          "sheet": "一、先期分组",
+          "row": 9,
+          "fields": {
+            "category": "XQ",
+            "serial": "6",
+            "diagnosis": "所有诊断",
+            "operation": "55.6100|55.6901"
+          }
+        }
+      ]
+    },
+    {
+      "category": "XQ",
+      "serial": 7,
+      "name": "肺移植",
+      "operations": [
+        "33.5000x001",
+        "33.5100",
+        "33.5200"
+      ],
+      "evidence": [
+        {
+          "sheet": "一、先期分组",
+          "row": 10,
+          "fields": {
+            "category": "XQ",
+            "serial": "7",
+            "diagnosis": "所有诊断",
+            "operation": "33.5000x001|33.5100|33.5200"
+          }
+        }
+      ]
+    },
+    {
+      "category": "XQ",
+      "serial": 8,
+      "name": "非同胞全相合异基因造血干细胞移植",
+      "operations": [
+        "41.0200",
+        "41.0800x001"
+      ],
+      "evidence": [
+        {
+          "sheet": "一、先期分组",
+          "row": 11,
+          "fields": {
+            "category": "XQ",
+            "serial": "8",
+            "diagnosis": "所有诊断",
+            "operation": "41.0200|41.0800x001"
+          }
+        }
+      ]
+    },
+    {
+      "category": "XQ",
+      "serial": 9,
+      "name": "同胞全相合异基因造血干细胞移植",
+      "operations": [
+        "41.0300",
+        "41.0500",
+        "41.0600"
+      ],
+      "evidence": [
+        {
+          "sheet": "一、先期分组",
+          "row": 12,
+          "fields": {
+            "category": "XQ",
+            "serial": "9",
+            "diagnosis": "所有诊断",
+            "operation": "41.0300|41.0500|41.0600"
+          }
+        }
+      ]
+    },
+    {
+      "category": "XQ",
+      "serial": 10,
+      "name": "自体骨髓|造血干细胞移植",
+      "operations": [
+        "41.0100",
+        "41.0401",
+        "41.0701",
+        "41.0900"
+      ],
+      "evidence": [
+        {
+          "sheet": "一、先期分组",
+          "row": 13,
+          "fields": {
+            "category": "XQ",
+            "serial": "10",
+            "diagnosis": "所有诊断",
+            "operation": "41.0100|41.0401|41.0701|41.0900"
+          }
+        }
+      ]
+    }
+  ]
+}

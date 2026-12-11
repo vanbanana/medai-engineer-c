@@ -11,3 +11,7 @@
 拟表：code_dictionary, mdc_map, adrg_rule, cc_classification, exclusion_rule, drg_subgroup, dip_group, rate_table，每条含 sourceDocument, sourceRow, region, effectiveFrom/To, version。加载校验外键、重复/重叠优先级、缺失关联、循环与有效期。原始导入不可直接生效；签审后生成不可变快照。当前仅单一 JSON pack 和原子指针。
 ## 版本对比
 相同脱敏 case snapshot + pack v1/v2 独立运行；保存两条决策轨迹，列出差异阶段、行ID、估算变化；只允许有权限用户重算历史版本。真实比对以第三方官方结果为 gold，未分组和缺资料单独统计，不能从分母排除提高一致率。区分数据缺失、字典差异、算法差异、不适用版本。
+
+v0.21 独立国家配置只读参考工具，官方原件哈希核查、首序5/10条
+明确操作规则及15条实际对照；不是完整正式分组器，不改原合成服务。
+见 [national-reference-v021](national-reference-v021.md)。

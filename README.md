@@ -39,3 +39,11 @@ confirmed workorder and historical rules. See `docs/03-d2-audit/appeal-pg-v018.m
 
 v0.19: PostgreSQL hierarchy version governance and diagnostic historical
 comparison view, see `docs/04-d3-group/hierarchy-governance-v019.md`.
+
+## v0.21 — official configuration alternative
+The isolated read-only national configuration reference imports a bounded
+prefix of actual corrected NHSA workbooks. It is not the complete clinical
+grouper. For a reproducible alternative classroom evaluation, run
+`python tools/qa/run_alternative.py` from the repository root (Go 1.23).
+See docs/04-d3-group/national-reference-v021.md and
+docs/07-quality/alternative-qa-v021.md.

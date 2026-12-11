@@ -1,0 +1,92 @@
+{
+  "drg": {
+    "status": "REFERENCE_MATCH",
+    "reason": "official_configuration_only",
+    "version": "NHSA-3.0-corrected-2026-09-12-reference-prefix",
+    "sourceSha256": "aae8c10f7a5bb5317898c5ef763b7beeec1d7f863da286269d4dc4dd186e2e1f",
+    "mode": "DRG",
+    "primaryOperation": "33.6x00",
+    "mdc": "MDCA",
+    "adrg": "AA1",
+    "drgCode": "AA19",
+    "name": "心肺移植",
+    "evidence": [
+      {
+        "sheet": "MDC",
+        "row": 3,
+        "fields": {
+          "code": "MDCA",
+          "order": "1"
+        }
+      },
+      {
+        "sheet": "ADRG",
+        "row": 3,
+        "fields": {
+          "code": "AA1",
+          "rule": "ZYSS in OP_AA1"
+        }
+      },
+      {
+        "sheet": "集合",
+        "row": 2,
+        "fields": {
+          "operation": "33.6x00",
+          "set": "OP_AA1"
+        }
+      },
+      {
+        "sheet": "DRG",
+        "row": 3,
+        "fields": {
+          "adrg": "AA1",
+          "code": "AA19"
+        }
+      }
+    ],
+    "clinicalValidated": false,
+    "paymentCents": null,
+    "weightMilli": null,
+    "points": null
+  },
+  "dip": {
+    "status": "REFERENCE_MATCH",
+    "reason": "official_configuration_only",
+    "version": "NHSA-3.0-corrected-2026-09-12-reference-prefix",
+    "sourceSha256": "dec2b17b8f277bec8153d8d8922380e8145ca420dc90758bcb45ad2a98a5dc7d",
+    "mode": "DIP",
+    "primaryOperation": "33.6x00",
+    "category": "XQ",
+    "serial": 1,
+    "name": "心肺移植",
+    "evidence": [
+      {
+        "sheet": "一、先期分组",
+        "row": 4,
+        "fields": {
+          "category": "XQ",
+          "diagnosis": "所有诊断",
+          "operation": "33.6x00",
+          "serial": "1"
+        }
+      }
+    ],
+    "clinicalValidated": false,
+    "paymentCents": null,
+    "weightMilli": null,
+    "points": null
+  },
+  "review": {
+    "status": "REVIEW_REQUIRED",
+    "reason": "outside_verified_prefix",
+    "version": "NHSA-3.0-corrected-2026-09-12-reference-prefix",
+    "sourceSha256": "dec2b17b8f277bec8153d8d8922380e8145ca420dc90758bcb45ad2a98a5dc7d",
+    "mode": "DIP",
+    "primaryOperation": "39.6500",
+    "evidence": [],
+    "clinicalValidated": false,
+    "paymentCents": null,
+    "weightMilli": null,
+    "points": null
+  }
+}

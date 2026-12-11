@@ -16,3 +16,9 @@
 测实际单病例审核 HTTP P95（冷/热、样本大小/并发、数据源延迟均记录）；1万病例跑批固定版本、输出完成/失败、CPU/MEM/数据层负载与耗时。现有纯内存单病例基准约10µs/次只用于回归，不能证明业务P95或1万例真实批处理。
 真实效果：冻结与训练无关的独立 gold 数据、明确规则来源、人工复核；official group agreement=一致/全部适用样本，无法分组与资料缺失明确列出。误报率用已人工标记结果并说明定义、样本量。当前无正式数据，指标 N/A；禁止以 demo 或自生成答案作为金标。
 发布门：代码编译、单测/竞态/接口、配置校验、文档更新、真实命令记录、包解压复验。只有真通过才能打勾。
+
+v0.21 QA-G03/QA-R04: real source row transcription and import parity
+plus independent synthetic rule-label fixture, actual Go execution.
+QA-G03 15/15 scoped configuration references (not clinical grouping);
+QA-R04 300 synthetic case-rule pairs with independently frozen labels.
+Formal clinical and regional acceptance remain unknown.

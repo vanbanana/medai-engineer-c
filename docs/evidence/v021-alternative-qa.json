@@ -1,0 +1,263 @@
+{
+  "scope": "COURSE_ALTERNATIVE_ONLY",
+  "formalAcceptance": "UNVERIFIED",
+  "nationalConfiguration": {
+    "count": 15,
+    "matched": 15,
+    "mismatches": [],
+    "cases": [
+      {
+        "id": "drg-aa1",
+        "expected": "AA19",
+        "observed": "AA19",
+        "reason": ""
+      },
+      {
+        "id": "drg-aa2",
+        "expected": "AA29",
+        "observed": "AA29",
+        "reason": ""
+      },
+      {
+        "id": "drg-aa3",
+        "expected": "AA39",
+        "observed": "AA39",
+        "reason": ""
+      },
+      {
+        "id": "drg-ab1",
+        "expected": "AB19",
+        "observed": "AB19",
+        "reason": ""
+      },
+      {
+        "id": "drg-ab2",
+        "expected": "AB29",
+        "observed": "AB29",
+        "reason": ""
+      },
+      {
+        "id": "dip-xq1",
+        "expected": "XQ/1",
+        "observed": "XQ/1",
+        "reason": ""
+      },
+      {
+        "id": "dip-xq2",
+        "expected": "XQ/2",
+        "observed": "XQ/2",
+        "reason": ""
+      },
+      {
+        "id": "dip-xq3",
+        "expected": "XQ/3",
+        "observed": "XQ/3",
+        "reason": ""
+      },
+      {
+        "id": "dip-xq4",
+        "expected": "XQ/4",
+        "observed": "XQ/4",
+        "reason": ""
+      },
+      {
+        "id": "dip-xq5",
+        "expected": "XQ/5",
+        "observed": "XQ/5",
+        "reason": ""
+      },
+      {
+        "id": "dip-xq6",
+        "expected": "XQ/6",
+        "observed": "XQ/6",
+        "reason": ""
+      },
+      {
+        "id": "dip-xq7",
+        "expected": "XQ/7",
+        "observed": "XQ/7",
+        "reason": ""
+      },
+      {
+        "id": "dip-xq8",
+        "expected": "XQ/8",
+        "observed": "XQ/8",
+        "reason": ""
+      },
+      {
+        "id": "dip-xq9",
+        "expected": "XQ/9",
+        "observed": "XQ/9",
+        "reason": ""
+      },
+      {
+        "id": "dip-xq10",
+        "expected": "XQ/10",
+        "observed": "XQ/10",
+        "reason": ""
+      }
+    ]
+  },
+  "syntheticRules": {
+    "count": 300,
+    "tp": 25,
+    "fp": 0,
+    "tn": 275,
+    "fn": 0,
+    "false_positive_rate": 0.0,
+    "recall": 1.0,
+    "gate": true
+  },
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "clean",
+      "expectedHits": [],
+      "observedHits": [],
+      "snapshotSha256": "75205e4d7c6b7a4dec2daba940657e99335e4eebe13f1f9f2c784b27b63a1ec9",
+      "version": "demo-v2",
+      "synthetic": true
+    },
+    {
+      "id": "exact-boundaries",
+      "expectedHits": [],
+      "observedHits": [],
+      "snapshotSha256": "5571aad6c3bd422ff36dada60a111f31cc51c75da93924df25223ef70c7c94e4",
+      "version": "demo-v2",
+      "synthetic": true
+    },
+    {
+      "id": "zero-qty-nonzero-amount",
+      "expectedHits": [
+        "DEMO-005",
+        "DEMO-021"
+      ],
+      "observedHits": [
+        "DEMO-005",
+        "DEMO-021"
+      ],
+      "snapshotSha256": "4536f9a2d5cec58488df4fa1a64114c554646d927b5486d4c8f1c2dd9ce6a4d5",
+      "version": "demo-v2",
+      "synthetic": true
+    },
+    {
+      "id": "zero-both",
+      "expectedHits": [
+        "DEMO-005"
+      ],
+      "observedHits": [
+        "DEMO-005"
+      ],
+      "snapshotSha256": "c38635bfffeeae9c848d18adda2999fa13f977dbd52220c89bf1941aaea51b97",
+      "version": "demo-v2",
+      "synthetic": true
+    },
+    {
+      "id": "negative-and-age",
+      "expectedHits": [
+        "DEMO-006",
+        "DEMO-007",
+        "DEMO-029"
+      ],
+      "observedHits": [
+        "DEMO-006",
+        "DEMO-007",
+        "DEMO-029"
+      ],
+      "snapshotSha256": "e53cad30e72a6e4ff1c3596ae4ab450e967c399d7936abc3b7cec06c86332ba7",
+      "version": "demo-v2",
+      "synthetic": true
+    },
+    {
+      "id": "before-admit",
+      "expectedHits": [
+        "DEMO-014"
+      ],
+      "observedHits": [
+        "DEMO-014"
+      ],
+      "snapshotSha256": "4ca6249194d23e1083a060548e937f4767e0fe16e57df722403dd32fa553b703",
+      "version": "demo-v2",
+      "synthetic": true
+    },
+    {
+      "id": "after-discharge",
+      "expectedHits": [
+        "DEMO-015"
+      ],
+      "observedHits": [
+        "DEMO-015"
+      ],
+      "snapshotSha256": "202cb4784250ffef1b2d2bbfe687c17aa2ad7fd7ba20f8263afcbecd4436a2a2",
+      "version": "demo-v2",
+      "synthetic": true
+    },
+    {
+      "id": "missing-fields",
+      "expectedHits": [
+        "DEMO-008",
+        "DEMO-025",
+        "DEMO-026",
+        "DEMO-027"
+      ],
+      "observedHits": [
+        "DEMO-008",
+        "DEMO-025",
+        "DEMO-026",
+        "DEMO-027"
+      ],
+      "snapshotSha256": "e05362c75cfb48e1a515861f9b21558ed5c08fc03cf7a04a52bc14fd405600c7",
+      "version": "demo-v2",
+      "synthetic": true
+    },
+    {
+      "id": "multi-invalid",
+      "expectedHits": [
+        "DEMO-009",
+        "DEMO-010",
+        "DEMO-011",
+        "DEMO-012",
+        "DEMO-013",
+        "DEMO-020",
+        "DEMO-022",
+        "DEMO-023",
+        "DEMO-024"
+      ],
+      "observedHits": [
+        "DEMO-009",
+        "DEMO-010",
+        "DEMO-011",
+        "DEMO-012",
+        "DEMO-013",
+        "DEMO-020",
+        "DEMO-022",
+        "DEMO-023",
+        "DEMO-024"
+      ],
+      "snapshotSha256": "c3c442a6bb7d39e0cc17b9c5a81ee1fc04659607cc29af733124fcde0f8989ca",
+      "version": "demo-v2",
+      "synthetic": true
+    },
+    {
+      "id": "empty-and-inverted",
+      "expectedHits": [
+        "DEMO-025",
+        "DEMO-028",
+        "DEMO-029",
+        "DEMO-030"
+      ],
+      "observedHits": [
+        "DEMO-025",
+        "DEMO-028",
+        "DEMO-029",
+        "DEMO-030"
+      ],
+      "snapshotSha256": "3ea5818ae70240a35847b6506d6db870cf27e8f9396063088b920aeb962011a7",
+      "version": "demo-v2",
+      "synthetic": true
+    }
+  ],
+  "clinicalGroupAgreement": null,
+  "clinicalFPR": null,
+  "clinicalRecall": null
+}
