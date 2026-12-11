@@ -1,0 +1,144 @@
+[
+  {
+    "mode": "DRG",
+    "sheet": "集合",
+    "query": "G43.000",
+    "offset": 0,
+    "total": 2,
+    "rows": [
+      {
+        "number": 1499,
+        "cells": [
+          "DI_B00",
+          "G43.000",
+          "偏头痛不伴有先兆［普通偏头痛］",
+          "DI"
+        ]
+      }
+    ],
+    "nextOffset": 1,
+    "sourceSha256": "aae8c10f7a5bb5317898c5ef763b7beeec1d7f863da286269d4dc4dd186e2e1f",
+    "clinicalValidated": false,
+    "paymentCents": null
+  },
+  {
+    "mode": "DRG",
+    "sheet": "集合",
+    "query": "G43.000",
+    "offset": 1,
+    "total": 2,
+    "rows": [
+      {
+        "number": 7564,
+        "cells": [
+          "DI_BV3",
+          "G43.000",
+          "偏头痛不伴有先兆［普通偏头痛］",
+          "DI"
+        ]
+      }
+    ],
+    "nextOffset": null,
+    "sourceSha256": "aae8c10f7a5bb5317898c5ef763b7beeec1d7f863da286269d4dc4dd186e2e1f",
+    "clinicalValidated": false,
+    "paymentCents": null
+  },
+  {
+    "mode": "DRG",
+    "sheet": "DRG",
+    "query": "AA19",
+    "offset": 0,
+    "total": 1,
+    "rows": [
+      {
+        "number": 3,
+        "cells": [
+          "AA19",
+          "心肺移植",
+          null,
+          "AA1",
+          "MDCA",
+          1
+        ]
+      }
+    ],
+    "nextOffset": null,
+    "sourceSha256": "aae8c10f7a5bb5317898c5ef763b7beeec1d7f863da286269d4dc4dd186e2e1f",
+    "clinicalValidated": false,
+    "paymentCents": null
+  },
+  {
+    "mode": "DIP",
+    "sheet": "四、基础规则下的核心病种",
+    "query": "A01.0",
+    "offset": 0,
+    "total": 1,
+    "rows": [
+      {
+        "number": 3,
+        "cells": [
+          "JC",
+          1858,
+          "A01.0",
+          "伤寒",
+          null,
+          "     "
+        ]
+      }
+    ],
+    "nextOffset": null,
+    "sourceSha256": "dec2b17b8f277bec8153d8d8922380e8145ca420dc90758bcb45ad2a98a5dc7d",
+    "clinicalValidated": false,
+    "paymentCents": null
+  },
+  {
+    "mode": "DIP",
+    "sheet": "一、先期分组",
+    "query": "37.5100x001",
+    "offset": 0,
+    "total": 1,
+    "rows": [
+      {
+        "number": 5,
+        "cells": [
+          "XQ",
+          2,
+          "心脏移植",
+          "所有诊断",
+          "所有诊断",
+          "37.5100|37.5100x001",
+          "心脏移植术|自体心脏移植",
+          null
+        ]
+      }
+    ],
+    "nextOffset": null,
+    "sourceSha256": "dec2b17b8f277bec8153d8d8922380e8145ca420dc90758bcb45ad2a98a5dc7d",
+    "clinicalValidated": false,
+    "paymentCents": null
+  },
+  {
+    "mode": "DIP",
+    "sheet": "一、先期分组",
+    "query": "37.5100x00",
+    "offset": 0,
+    "total": 0,
+    "rows": [],
+    "nextOffset": null,
+    "sourceSha256": "dec2b17b8f277bec8153d8d8922380e8145ca420dc90758bcb45ad2a98a5dc7d",
+    "clinicalValidated": false,
+    "paymentCents": null
+  },
+  {
+    "mode": "DIP",
+    "sheet": "一、先期分组",
+    "query": "37.5100X001",
+    "offset": 0,
+    "total": 0,
+    "rows": [],
+    "nextOffset": null,
+    "sourceSha256": "dec2b17b8f277bec8153d8d8922380e8145ca420dc90758bcb45ad2a98a5dc7d",
+    "clinicalValidated": false,
+    "paymentCents": null
+  }
+]

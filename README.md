@@ -47,3 +47,8 @@ grouper. For a reproducible alternative classroom evaluation, run
 `python tools/qa/run_alternative.py` from the repository root (Go 1.23).
 See docs/04-d3-group/national-reference-v021.md and
 docs/07-quality/alternative-qa-v021.md.
+
+## v0.22 — read-only national configuration catalog
+From backend: `go run ./cmd/official-catalog -port 18089`.
+The local-only HTML/API includes all 16 source sheets and original row positions.
+See docs/04-d3-group/national-catalog-v022.md for verification and scope.

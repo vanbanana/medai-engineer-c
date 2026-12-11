@@ -47,3 +47,9 @@ matches. Independent manually designed 10 synthetic cases, 300 rule pairs,
 actual 25 TP/275 TN/0 FP/FN, not clinical. Local QA01 B completed within
 reference scope; QA02 A/B original real labels remain pending, 24/26 local.
 No formal acceptance claimed; 0/13 unchanged.
+
+v0.22: actual national DRG/DIP read-only catalog 16 sheets, 151411 nonempty
+physical source rows (including headings), exact cell/pipe-token query,
+pagination, source SHA and row position, actual local HTTP + HTML. Independent
+all-cell parity comparison passed. Original 24/26, 0/13 unchanged; no
+clinical labels, new grouping logic, or payment.
